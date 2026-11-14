@@ -1,6 +1,12 @@
 description: >
     MSCC RAID topology root interface.
 
+    Only SAS/SATA devices appear in the PHY tree under this object. NVMe
+    drives are attached to the host's own PCIe root ports rather than to a
+    controller PHY, so they are not represented here; their topology is
+    published by the NvmeSlot interface, which carries the parent bridge and
+    endpoint PCIe addresses and the NUMA node.
+
 properties:
     - name: ControllerId
       type: uint32
@@ -19,7 +25,9 @@ properties:
       flags:
           - readonly
       description: >
-          Number of SAS/SATA devices in the topology.
+          Number of SAS/SATA devices in the topology. NVMe drives are
+          counted by NvmeDeviceCount instead, so this is 0 on an NVMe-only
+          controller such as the SmartRAID 4300 series.
     - name: ExpanderDeviceCount
       type: uint32
       flags:
@@ -31,7 +39,10 @@ properties:
       flags:
           - readonly
       description: >
-          Number of NVMe devices in the topology (always 0 for MSCC).
+          Number of NVMe drives currently under controller management. An
+          NVMe drive only becomes a physical drive once its PCIe slot is
+          managed, so this matches the number of NvmeSlot objects in the
+          Managed state. See the NvmeSlot interface for their topology.
     - name: PcieSwitchDeviceCount
       type: uint32
       flags:

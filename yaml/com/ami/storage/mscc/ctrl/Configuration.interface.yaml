@@ -117,6 +117,21 @@ methods:
       - com.ami.storage.Common.Error.InvalidArgument
       - com.ami.storage.Common.Error.InternalFailure
       - com.ami.storage.Common.Error.DeviceOrResourceBusy
+  - name: GetLogicalDriveStripSizeRange
+    parameters:
+    - name: RaidLevel
+      type: enum[com.ami.storage.mscc.Enumerations.RaidType]
+    - name: ParityGroupCount
+      type: byte
+    - name: PdList
+      type: array[uint16]
+    returns:
+      - name: MessageId
+        type: uint64
+    errors:
+      - com.ami.storage.Common.Error.InvalidArgument
+      - com.ami.storage.Common.Error.InternalFailure
+      - com.ami.storage.Common.Error.DeviceOrResourceBusy
   - name: CreateLuCacheDrive
     parameters:
     - name: RaidLevel
@@ -252,6 +267,55 @@ methods:
       - com.ami.storage.Common.Error.InternalFailure
       - com.ami.storage.Common.Error.DeviceOrResourceBusy
 
+  - name: ConfigureNvmeDrives
+    description: >
+      Take one or more NVMe drives under controller (XLR) management so that
+      they show up as physical drives usable for RAID. Each entry is the
+      parent PCIe bridge location plus a slot label of at most 8 ASCII
+      characters without spaces. An empty label is auto generated.
+      The controller only allows a limited number of PCIe slot config updates
+      per boot cycle, see Controller.NvmeConfigUpdatesRemaining.
+    parameters:
+    - name: Slots
+      type: array[struct[uint16, byte, byte, byte, string]]
+    returns:
+      - name: MessageId
+        type: uint64
+    errors:
+      - com.ami.storage.Common.Error.InvalidArgument
+      - com.ami.storage.Common.Error.InternalFailure
+      - com.ami.storage.Common.Error.DeviceOrResourceBusy
+  - name: UnconfigureNvmeDrives
+    description: >
+      Release one or more PCIe slots from controller management. Each entry is
+      the parent PCIe bridge location. A slot that is part of an array cannot
+      be released.
+    parameters:
+    - name: Slots
+      type: array[struct[uint16, byte, byte, byte]]
+    returns:
+      - name: MessageId
+        type: uint64
+    errors:
+      - com.ami.storage.Common.Error.InvalidArgument
+      - com.ami.storage.Common.Error.InternalFailure
+      - com.ami.storage.Common.Error.DeviceOrResourceBusy
+  - name: SetNvmeDriveLabel
+    description: >
+      Change the slot label of a controller managed PCIe slot.
+    parameters:
+    - name: Slot
+      type: struct[uint16, byte, byte, byte]
+    - name: Label
+      type: string
+    returns:
+      - name: MessageId
+        type: uint64
+    errors:
+      - com.ami.storage.Common.Error.InvalidArgument
+      - com.ami.storage.Common.Error.InternalFailure
+      - com.ami.storage.Common.Error.DeviceOrResourceBusy
+
 signals:
     - name: MethodCompletedSignal
       description: >
@@ -267,3 +331,8 @@ signals:
           type: string
           description: >
             The details about the error.
+        - name: AdditionalData
+          type: dict[string,variant[string,uint64,int64,double,boolean]]
+          description: >
+            Extra data returned along with the completion status. Empty for
+            methods that have no additional data to report.

@@ -62,6 +62,13 @@ properties:
         - readonly
       description: >
         The encryption type of the logical drive.
+    - name: EncryptionError
+      type: boolean
+      flags:
+        - readonly
+      description: >
+        True when some of the physical drives backing this logical drive are
+        secured and some are not, which is an error condition.
     - name: PowerSavingOptions
       type: array[enum[com.ami.storage.brcm8.Enumerations.PowerSavingPolicy]]
       flags:
@@ -140,6 +147,13 @@ properties:
         - readonly
       description: >
         The elapsed time in seconds for the current operation.
+    - name: OperationSuspended
+      type: boolean
+      flags:
+        - readonly
+      description: >
+        Whether the current background operation on this logical drive is
+        suspended. Ref: MR8_LD_PROGRESS -> MR8_PROGRESS.info.suspended.
     - name: DiskWriteCachePolicy
       type: enum[com.ami.storage.brcm8.Enumerations.DiskWriteCachePolicy]
       flags:
@@ -148,3 +162,24 @@ properties:
       type: boolean
       flags:
         - readonly
+    - name: AllowLocate
+      type: boolean
+      flags:
+        - readonly
+      description: >
+        Whether locate (blink LED) is allowed on this logical drive.
+        Ref: MR8_LD_ALLOWED_OPS.locate.
+    - name: InitState
+      type: enum[com.ami.storage.brcm8.Enumerations.LogicalDriveInitState]
+      flags:
+        - readonly
+      description: >
+        The initialization state of this logical drive.
+        Ref: MR8_LD_PARAMETERS.status.initState.
+    - name: StatusFlags
+      type: array[enum[com.ami.storage.brcm8.Enumerations.LogicalDriveStatusFlag]]
+      flags:
+        - readonly
+      description: >
+        Status flags of this logical drive. An empty array means no flag set.
+        Ref: MR8_LD_PARAMETERS.status.

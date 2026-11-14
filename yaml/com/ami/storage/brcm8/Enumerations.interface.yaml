@@ -94,6 +94,35 @@ enumerations:
         - name: "SAS"
         - name: "SATA"
         - name: "NVME"
+    - name: LdDriveMixingSupport
+      description: >
+        Drive mixing rules the controller allows within a logical drive.
+        Ref: MR8_CTRL_STATIC_INFO.pdSupport.
+      values:
+        - name: "AllowHDDMix"
+        - name: "AllowSSDMix"
+        - name: "AllowSSDHDDMix"
+        - name: "AllowSedTypeMix"
+        - name: "AllowAuCountMix"
+        - name: "AllowPrpSglMix"
+    - name: ControllerHardwarePresent
+      description: >
+        Hardware components present on the controller.
+        Ref: MR8_CTRL_STATIC_INFO.hwPresent.
+      values:
+        - name: "EnergyPack"
+        - name: "Nvram"
+        - name: "Uart"
+        - name: "Memory"
+        - name: "Flash"
+        - name: "Expander"
+        - name: "UpgradeKey"
+        - name: "UpgradeKeySlot"
+        - name: "TempSensorChip"
+        - name: "TempSensorBoard"
+        - name: "UpgradableBoardLogic"
+        - name: "PciSwitch"
+        - name: "CtrlFan"
     - name: PhysicalDriveMaxSpeed
       values:
         - name: "Unknown"
@@ -147,6 +176,14 @@ enumerations:
         - name: "Erase"
         - name: "Sanitize"
         - name: "NvmeReconfigure"
+    - name: PhysicalDriveSecurity
+      description: >
+        Self-encrypting drive (SED) security state flags.
+        Ref: MR8_PD_AU_INFO.security.
+      values:
+        - name: "FwManaged"
+        - name: "SecurityEnabled"
+        - name: "Locked"
     - name: LogicalDriveState
       values:
         - name: "Offline"
@@ -157,6 +194,26 @@ enumerations:
       values:
         - name: "None"
         - name: "SED"
+    - name: LogicalDriveInitState
+      description: >
+        The initialization state of a logical drive.
+        Ref: MR8_LD_PARAMETERS.status.initState.
+      values:
+        - name: "NoInit"
+        - name: "QuickInit"
+        - name: "FullInit"
+    - name: LogicalDriveStatusFlag
+      description: >
+        Status flags of a logical drive. An empty array means no flag is set.
+        Ref: MR8_LD_PARAMETERS.status.
+      values:
+        - name: "Consistent"
+        - name: "Morphing"
+        - name: "CachePreserved"
+        - name: "BadBlocksExist"
+        - name: "NotReady"
+        - name: "LdbbmThresholdExceeded"
+        - name: "EncryptionError"
     - name: LogicalDriveAccessOptions
       values:
         - name: "ReadWrite"
@@ -305,6 +362,16 @@ enumerations:
         - name: "On"
         - name: "Off"
         - name: "Unknown"
+    - name: PatrolReadExecFreqUnit
+      description: >
+        Unit of the Patrol Read execution frequency.
+        Ref: MR8_PR_PROPERTIES.execFreq.
+      values:
+        - name: "None"
+        - name: "Hour"
+        - name: "Day"
+        - name: "Week"
+        - name: "Unknown"
     - name: PatrolReadIncludeOption
       values:
         - name: "IncludeSSD"
@@ -343,3 +410,42 @@ enumerations:
       - name: "None"
       - name: "Global"
       - name: "Dedicated"
+    - name: FrequencyUnit
+      description: >
+        Time unit for a Consistency Check schedule frequency value.
+      values:
+      - name: "None"
+      - name: "Hour"
+      - name: "Day"
+      - name: "Week"
+    - name: SEDType
+      values:
+      - name: "None"
+      - name: "Enterprise"
+      - name: "Opal"
+      - name: "Ruby"
+    - name: KeyManagementMode
+      values:
+      - name: "None"
+      - name: "InBand"
+      - name: "OOB"
+    - name: LockKeyBinding
+      values:
+      - name: "None"
+      - name: "Controller"
+      - name: "User"
+      - name: "EKMS"
+      - name: "Unknown"
+    - name: EKMStatus
+      values:
+      - name: "Unknown"
+      - name: "BootAgentOK"
+      - name: "BiosNotSupported"
+      - name: "EKMSInteractionFailed"
+      - name: "EKMSRejectedKeyRequest"
+      - name: "EKMClientPresent"
+    - name: KeyProvider
+      values:
+      - name: "None"
+      - name: "OOB"
+      - name: "MGMT"

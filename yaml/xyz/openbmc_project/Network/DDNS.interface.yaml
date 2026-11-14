@@ -12,6 +12,15 @@ enumerations:
             - name: Deregister
               description: >
                     De-Register DNS record via Nsupdate.
+      - name: TransportProtocol
+        description: >
+              Ways to perform nsupdate
+        values:
+            - name: TCP
+            - name: UDP
+            - name: AUTO
+              description: >
+                    Try to establish connections via TCP and fallback to UDP if failure.
 
 methods:
       - name: DoNsupdate
@@ -130,3 +139,7 @@ properties:
         default: true
         description: >
             if true then nsupdate is performed.
+      - name: NsupdateProtocol
+        type: enum[self.TransportProtocol]
+        description: >
+            Transport protocol to be used for nsupdate (e.g., UDP, TCP or Auto)

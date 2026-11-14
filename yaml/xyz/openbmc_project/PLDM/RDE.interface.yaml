@@ -96,7 +96,7 @@ signals:
           description: >
             Request body.
         - name: ReqBodyLen
-          type: byte
+          type: uint32
           description: >
             Request body length.
     - name: OpCompleted

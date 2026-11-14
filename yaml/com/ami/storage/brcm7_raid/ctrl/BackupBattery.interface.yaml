@@ -1,0 +1,40 @@
+description: >
+    This defines a BBU info interface for Broadcom SL7.
+
+properties:
+    - name: Type
+      type: enum[com.ami.storage.brcm7_raid.Enumerations.BatteryType]
+      flags:
+          - readonly
+      description: >
+          BBU battery hardware type.
+    - name: Voltage
+      type: struct[int32, string]
+      flags:
+          - readonly
+      description: >
+          Battery voltage as (value, unit).
+    - name: Current
+      type: struct[int32, string]
+      flags:
+          - readonly
+      description: >
+          Battery current as (value, unit).
+    - name: Temperature
+      type: struct[int32, string]
+      flags:
+          - readonly
+      description: >
+          Battery temperature as (value, unit).
+    - name: FwStatus
+      type: array[enum[com.ami.storage.brcm7_raid.Enumerations.BBUFwStatus]]
+      flags:
+          - readonly
+      description: >
+          Battery firmware status flags.
+    - name: Health
+      type: enum[com.ami.storage.brcm7_raid.Enumerations.Health]
+      flags:
+          - readonly
+      description: >
+          Overall battery health.

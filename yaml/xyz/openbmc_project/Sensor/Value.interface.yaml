@@ -5,6 +5,7 @@ description: >
       airflow
       altitude
       current
+      data
       energy
       fan_tach
       frequency
@@ -57,6 +58,7 @@ properties:
           For objects in the airflow namespace, Unit must be "CFM"
           For objects in the altitude namespace, Unit must be "Meters".
           For objects in the current namespace, Unit must be "Amperes".
+          For objects in the data namespace, Unit must be "Bits" or "Bytes".
           For objects in the energy namespace, Unit must be "Joules".
           For objects in the fan_tach namespace, Unit must be "RPMS".
           For objects in the frequency namespace, Unit must be "Hertz".
@@ -89,6 +91,12 @@ enumerations:
           - name: CFM
             description: >
                 To calculate Air Flow in Cubic Feet per Minute
+          - name: Bits
+            description: >
+                Data quantity as bits.
+          - name: Bytes
+            description: >
+                Data quantity as bytes.
           - name: DegreesC
             description: >
                 Temperature as degrees Celsius.
@@ -152,6 +160,8 @@ paths:
             value: altitude
           - name: Current
             value: current
+          - name: Data
+            value: data
           - name: Energy
             value: energy
           - name: FanTach

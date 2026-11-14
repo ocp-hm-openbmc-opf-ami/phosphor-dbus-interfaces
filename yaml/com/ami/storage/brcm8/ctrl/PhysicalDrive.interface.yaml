@@ -14,6 +14,29 @@ properties:
         - readonly
       description: >
         The slot number of the drive.
+    - name: EnclPersistentId
+      type: uint16
+      flags:
+        - readonly
+      description: >
+        Persistent id of the enclosure containing this drive.
+        MR8_INVALID_PERSISTENT_ID (0xffff) if not within an enclosure.
+    - name: UID
+      type: string
+      flags:
+        - readonly
+      description: >
+        Unique identifier of the drive: SAS address for SAS/SATA or WWID for
+        NVMe, as a 0x-prefixed 16-digit hex string. "0x0000000000000000" if
+        unknown. Ref: MR8_PD_PATH_INFO.uid.
+    - name: ReceptacleIndex
+      type: byte
+      flags:
+        - readonly
+      description: >
+        Associated receptacle index of the drive's active path, identifying
+        the physical receptacle the drive is connected to. 0xff means
+        unknown/invalid. Ref: MR8_PD_PATH_INFO.receptacleIndex.
     - name: MediaType
       type: enum[com.ami.storage.brcm8.Enumerations.PhysicalDriveMediaType]
       flags:
@@ -32,6 +55,13 @@ properties:
         - readonly
       description: >
         The maximum supported speed of the drive.
+    - name: DeviceLinkSpeed
+      type: enum[com.ami.storage.brcm8.Enumerations.PhysicalDriveMaxSpeed]
+      flags:
+        - readonly
+      description: >
+        The negotiated (current) link speed of the drive.
+        Ref: MR8_PD_PATH_INFO.deviceLinkSpeed.
     - name: RotationalSpeed
       type: uint32
       flags:
@@ -92,6 +122,15 @@ properties:
         - readonly
       description: >
         The percentage of write endurance used on the SSD.
+    - name: LifetimeBytesWritten
+      type: uint64
+      flags:
+        - readonly
+      description: >
+        Total number of bytes written to the drive over its lifetime,
+        derived from the drive's own SMART/log data. UINT64_MAX
+        (0xffffffffffffffff) if the value is unavailable or unsupported
+        for this drive.
     - name: LastPredFailEventSeqNum
       type: uint32
       flags:
@@ -196,3 +235,134 @@ properties:
       type: array[enum[com.ami.storage.brcm8.Enumerations.EraseType]]
       flags:
         - readonly
+    - name: AllowEnableSecurity
+      type: boolean
+      flags:
+        - readonly
+      description: >
+        Whether security can be enabled on this physical drive.
+        Ref: MR8_PD_ALLOWED_OPS.enableSecurity.
+        Note MR8_PD_ALLOWED_OPS reports what is permitted right now, not what
+        the drive supports, so an already secured drive correctly reports false
+        here while reporting AllowReprovision true.
+    - name: AllowReprovision
+      type: boolean
+      flags:
+        - readonly
+      description: >
+        Whether the drive can be reprovisioned, i.e. taken out of its secured
+        state at the cost of a cryptographic erase.
+        Ref: MR8_PD_ALLOWED_OPS.reprovision.
+    - name: AllowReprovisionWithPSID
+      type: boolean
+      flags:
+        - readonly
+      description: >
+        Whether the drive can be reverted to its factory state using its PSID,
+        which also cryptographically erases it.
+        Ref: MR8_PD_ALLOWED_OPS.reprovisionWithPSID.
+    - name: AllowFwDownload
+      type: boolean
+      flags:
+        - readonly
+      description: >
+        Whether the drive's microcode can currently be updated with
+        FlashPhysicalDriveFirmware.
+        Ref: MR8_PD_ALLOWED_OPS.fwDownload.
+    - name: Security
+      type: array[enum[com.ami.storage.brcm8.Enumerations.PhysicalDriveSecurity]]
+      flags:
+        - readonly
+      description: >
+        Self-encrypting drive (SED) security state, as the set of flags that
+        are currently active (FwManaged, SecurityEnabled, Locked). Empty for
+        non-SED drives or when no security state is reported.
+        Ref: MR8_PD_AU_INFO.security.
+    - name: EmulatedBlockSizeRatio
+      type: byte
+      flags:
+        - readonly
+      description: >
+        Ratio of the physical block size to the logical block size, expressed
+        as a power of 2. For example, a value of 3 means the physical block
+        size is 2^3 = 8 times the logical block size. 0 when the drive is not
+        emulating a different block size.
+    - name: WriteCacheEnabled
+      type: boolean
+      flags:
+        - readonly
+      description: >
+        Current write-cache-enable (WCE) setting of the drive's addressable
+        unit. True when the drive's volatile write cache is enabled.
+        Ref: MR8_PD_AU_INFO.properties.WCE.
+    - name: IsSED
+      type: boolean
+      flags:
+        - readonly
+      description: >
+        Indicates whether the drive is a Self-Encrypting Drive.
+    - name: SEDSupported
+      type: boolean
+      flags:
+        - readonly
+      description: >
+        Indicates whether the SED capability is supported by MR FW. Only relevant if IsSED is set.
+    - name: SEDType
+      type: enum[com.ami.storage.brcm8.Enumerations.SEDType]
+      flags:
+        - readonly
+      description: >
+        The SED type of the drive.
+    - name: IsISE
+      type: boolean
+      flags:
+        - readonly
+      description: >
+        Indicates whether the drive supports Instant Secure Erase.
+    - name: SecurityForeign
+      type: boolean
+      flags:
+        - readonly
+      description: >
+        Indicates whether the drive is secured by a foreign lock key.
+    - name: NeedsEKM
+      type: boolean
+      flags:
+        - readonly
+      description: >
+        Indicates whether the drive requires External Key Management.
+    - name: SecuredByEKM
+      type: boolean
+      flags:
+        - readonly
+      description: >
+        Indicates whether the drive is secured by a lock key provided by EKM.
+    - name: AuthLockedOut
+      type: boolean
+      flags:
+        - readonly
+      description: >
+        Indicates whether the drive is in AUTHORITY_LOCKED_OUT state and requires a power cycle.
+    - name: MakersAuthority
+      type: boolean
+      flags:
+        - readonly
+      description: >
+        Indicates whether the drive has Makers Authority enabled. The controller
+        property SupportMakersAuthority says whether the firmware can manage it.
+    - name: FwDownloadLocked
+      type: boolean
+      flags:
+        - readonly
+      description: >
+        Indicates whether firmware download on the drive is disabled. The
+        controller property SupportSedPdFwDownloadMgmt says whether the firmware
+        can lock and unlock it.
+    - name: LockKeyId
+      type: string
+      flags:
+        - readonly
+      description: >
+        Key id of the lock key securing this drive. Only populated while the
+        drive is in the locked foreign state, which is when the id is needed to
+        import it; empty otherwise.

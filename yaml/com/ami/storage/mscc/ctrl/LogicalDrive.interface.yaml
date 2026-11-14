@@ -104,4 +104,18 @@ properties:
         - readonly
       description: >
         Logical drive health
+    - name: ParityInitializationType
+      type: enum[com.ami.storage.mscc.Enumerations.LdParityInitType]
+      flags:
+        - readonly
+      description: >
+        The parity initialization type of this logical drive.
+    - name: SurfaceStatus
+      type: dict[enum[com.ami.storage.mscc.Enumerations.LdSurfaceStatus], boolean]
+      flags:
+        - readonly
+      description: >
+        The surface scan analysis status of this logical drive. Each entry
+        maps a surface scan analysis flag to whether the flag is currently
+        set on this logical drive.
 

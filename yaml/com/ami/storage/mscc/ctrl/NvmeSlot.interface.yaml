@@ -1,0 +1,63 @@
+description: >
+    This defines an NVMe PCIe slot of a Microchip NVMe RAID accelerator
+    (SmartRAID 4300 series). An NVMe drive only becomes a physical drive
+    once its PCIe slot is managed by the controller.
+
+properties:
+    - name: Id
+      type: uint16
+      flags:
+        - readonly
+      description: >
+        Stable slot identifier derived from the parent PCIe bridge location.
+    - name: State
+      type: enum[com.ami.storage.mscc.Enumerations.NvmeSlotState]
+      flags:
+        - readonly
+      description: >
+        Controller PCIe slot management state. Drives in an Unmanaged slot are
+        not reported as physical drives and cannot be used to create RAID.
+    - name: SlotLabel
+      type: string
+      flags:
+        - readonly
+      description: >
+        Slot label, max 8 ASCII characters without spaces.
+    - name: ParentPcieAddress
+      type: struct[uint16, byte, byte, byte]
+      flags:
+        - readonly
+      description: >
+        Parent bridge Segment:Bus:Device.Function. This is the address that
+        must be given to ConfigureNvmeDrives / UnconfigureNvmeDrives.
+    - name: DevicePcieAddress
+      type: struct[uint16, byte, byte, byte]
+      flags:
+        - readonly
+      description: >
+        Endpoint device Segment:Bus:Device.Function.
+    - name: PhysicalDriveId
+      type: uint16
+      flags:
+        - readonly
+      description: >
+        Physical drive number occupying this slot, 0xFFFF when none.
+    - name: NumaNode
+      type: uint16
+      flags:
+        - readonly
+      description: >
+        NUMA node of the device, 0xFFFF when unknown.
+    - name: BootDevice
+      type: boolean
+      flags:
+        - readonly
+      description: >
+        True when the device holds a host boot volume. Such a device should
+        not be taken under controller management.
+    - name: DeviceType
+      type: enum[com.ami.storage.mscc.Enumerations.AttachedDeviceType]
+      flags:
+        - readonly
+      description: >
+        Type of device present in the slot.

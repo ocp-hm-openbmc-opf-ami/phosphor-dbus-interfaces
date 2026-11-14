@@ -1,0 +1,211 @@
+description: >
+    This defines Broadcom SL7 RAID Enumerations
+
+enumerations:
+    - name: PhysicalDriveMediaType
+      values:
+        - name: "HDD"
+        - name: "SSD"
+        - name: "SMR"
+        - name: "Unknown"
+    - name: PhysicalDriveInterfaceType
+      values:
+        - name: "Unknown"
+        - name: "SCSI"
+        - name: "SAS"
+        - name: "SATA"
+        - name: "FC"
+        - name: "NVME"
+    - name: PhysicalDriveState
+      values:
+        - name: "UnconfiguredGood"
+        - name: "UnconfiguredBad"
+        - name: "HotSpare"
+        - name: "Sanitize"
+        - name: "Offline"
+        - name: "Failed"
+        - name: "Rebuild"
+        - name: "Online"
+        - name: "Copyback"
+        - name: "System"
+        - name: "ShieldUnconfigured"
+        - name: "ShieldHotSpare"
+        - name: "ShieldConfigured"
+        - name: "JBOD"
+        - name: "Unknown"
+    - name: PhysicalDrivePowerState
+      values:
+        - name: "Active"
+        - name: "Stop"
+        - name: "Transitioning"
+        - name: "Unknown"
+    - name: DiskWriteCachePolicy
+      values:
+        - name: "Unchanged"
+        - name: "Enable"
+        - name: "Disable"
+        - name: "Off"
+    - name: SpareType
+      values:
+        - name: "None"
+        - name: "Global"
+        - name: "Dedicated"
+    - name: LogicalDriveState
+      values:
+        - name: "Offline"
+        - name: "Degraded"
+        - name: "Rebuild"
+        - name: "Optimal"
+        - name: "Unknown"
+    - name: LogicalDriveRaidType
+      values:
+        - name: "RAID0"
+        - name: "RAID1"
+        - name: "RAID5"
+        - name: "RAID6"
+        - name: "RAID1E"
+        - name: "RAID1ERLQ0"
+        - name: "RAID1E0RLQ0"
+        - name: "RAID00"
+        - name: "RAID10"
+        - name: "RAID50"
+        - name: "RAID60"
+        - name: "None"
+    - name: LogicalDriveAccessOptions
+      values:
+        - name: "ReadWrite"
+        - name: "ReadOnly"
+        - name: "Blocked"
+        - name: "Off"
+    - name: LdWriteCachePolicy
+      values:
+        - name: "WriteThrough"
+        - name: "ProtectedWriteBack"
+        - name: "UnprotectedWriteBack"
+        - name: "Off"
+    - name: LdReadCachePolicy
+      values:
+        - name: "NoReadAhead"
+        - name: "ReadAhead"
+        - name: "AdaptiveReadAhead"
+    - name: IoPolicy
+      values:
+        - name: "DirectIO"
+        - name: "CachedIO"
+        - name: "Off"
+    - name: Health
+      values:
+        - name: "OK"
+        - name: "Warning"
+        - name: "Critical"
+    - name: BatteryType
+      values:
+        - name: "IBBU"
+        - name: "BBU"
+        - name: "ZCRLegacy"
+        - name: "ITBBU3"
+        - name: "IBBU08"
+        - name: "TMMC"
+        - name: "SmartBattery"
+        - name: "Unknown"
+    - name: BBUFwStatus
+      values:
+        - name: "Good"
+        - name: "PackMissing"
+        - name: "VoltageLow"
+        - name: "TemperatureHigh"
+        - name: "ChargeActive"
+        - name: "DischargeActive"
+        - name: "LearnCycleRequested"
+        - name: "LearnCycleActive"
+        - name: "LearnCycleFailed"
+        - name: "LearnCycleTimeout"
+        - name: "I2cErrorsDetected"
+        - name: "ReplacePack"
+        - name: "RemainingCapacityLow"
+        - name: "PeriodicLearnRequired"
+        - name: "TransparentLearn"
+        - name: "NoSpace"
+        - name: "PredictiveFailure"
+        - name: "PremiumFeatureReqd"
+        - name: "MicrocodeUpdateReqd"
+        - name: "CacheVaultDisabled"
+        - name: "BatteryCableFailure"
+    - name: TopologyNodeType
+      values:
+        - name: "Null"
+        - name: "Root"
+        - name: "Phy"
+        - name: "Exp"
+        - name: "Dev"
+    - name: AttachedDeviceType
+      values:
+        - name: "NoDevice"
+        - name: "Ioc"
+        - name: "EdgeExpander"
+        - name: "FanoutExpander"
+        - name: "EndDevice"
+        - name: "NVMe"
+        - name: "PCIeSwitch"
+    - name: ProtocolRole
+      values:
+        - name: "SMPInitiator"
+        - name: "SMPTarget"
+        - name: "SSPInitiator"
+        - name: "SSPTarget"
+        - name: "STPInitiator"
+        - name: "STPTarget"
+        - name: "SataHost"
+        - name: "SataDevice"
+    - name: Personality
+      values:
+        - name: "Undefined"
+        - name: "RAID"
+        - name: "HBA"
+        - name: "SDS"
+        - name: "JBOD"
+    - name: PatrolReadState
+      values:
+        - name: "StoppedNotStarted"
+        - name: "Ready"
+        - name: "Active"
+        - name: "Paused"
+        - name: "UserPaused"
+        - name: "Aborted"
+    - name: PatrolReadMode
+      values:
+        - name: "Auto"
+        - name: "Manual"
+        - name: "Disabled"
+    - name: PatrolReadIncludeOption
+      values:
+        - name: "Hdd"
+        - name: "SsdHdd"
+        - name: "HddIncludeEpd"
+    - name: BadBlockStatus
+      values:
+        - name: "Empty"
+        - name: "NotEmpty"
+        - name: "Off"
+    - name: InitializationMode
+      values:
+        - name: "NoInit"
+        - name: "QuickInit"
+        - name: "FullInit"
+    - name: LogicalDriveCurrentOperation
+      values:
+        - name: "Normal"
+        - name: "Rebuild"
+        - name: "InitializeInProgress"
+        - name: "ConsistencyCheck"
+    - name: ErrorCode
+      values:
+        - name: "Success"
+        - name: "Progress"
+        - name: "Timeout"
+        - name: "InternalFailure"
+        - name: "InvalidArgument"
+        - name: "NotAllowed"
+        - name: "Unavailable"
+        - name: "UnsupportedRequest"
+        - name: "DeviceOrResourceBusy"

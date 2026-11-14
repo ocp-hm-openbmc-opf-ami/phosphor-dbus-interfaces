@@ -1,0 +1,57 @@
+description: >
+    This defines an expander info interface.
+
+properties:
+    - name: Id
+      type: uint16
+      flags:
+        - readonly
+      description: >
+        The expander number reported by the controller. Expander numbers
+        share the physical device number space with physical drives and
+        SEPs, so they are not necessarily consecutive.
+    - name: Model
+      type: string
+      flags:
+        - readonly
+      description: >
+        The expander model/product name. Empty if the controller does not
+        report one.
+    - name: WWID
+      type: string
+      flags:
+        - readonly
+      description: >
+        The World Wide Identifier of the expander, as upper-case
+        hexadecimal without separators. Empty if the controller does not
+        report one.
+    - name: FirmwareVersion
+      type: string
+      flags:
+        - readonly
+      description: >
+        The firmware version running on the expander. Empty if the
+        controller does not report one.
+    - name: Location
+      type: string
+      flags:
+        - readonly
+      description: >
+        The complete location of the expander as "Port:Box", e.g. "CN0:1".
+        Empty if the controller does not report one.
+    - name: Port
+      type: string
+      flags:
+        - readonly
+      description: >
+        The connector/port the expander is attached to, e.g. "CN0". Matches
+        the "ConnectorName" of one of the entries of the ConnectorInfo
+        property of the controller. Empty if the controller does not report
+        one.
+    - name: Box
+      type: string
+      flags:
+        - readonly
+      description: >
+        The box the expander belongs to, e.g. "1". Empty if the controller
+        does not report one.

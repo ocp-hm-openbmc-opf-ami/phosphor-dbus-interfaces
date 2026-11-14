@@ -26,6 +26,23 @@ properties:
         - readonly
       description: >
         Package version.
+    - name: FlashComponentInfo
+      type: array[dict[string,variant[string,uint32,boolean]]]
+      flags:
+        - readonly
+      description: >
+        Details of each flashed component (e.g. APP, FMC, BSP, BIOS, HIIM,
+        HIIA, OEM). Each entry has keys "Name", "Signature", "ImageSize",
+        "Version", "BuildDate", "BuildTime", "BuildVersion", "Flash",
+        "Compressed", "RequireActivation", "SecurityVersion".
+    - name: SasAddress
+      type: string
+      flags:
+        - readonly
+      description: >
+        Controller SAS address, formatted as "0x" followed by 16 hex digits
+        (matching device SAS address formatting).
+        Ref: MR8_CTRL_STATIC_INFO.sasAddr.
     - name: PCI
       type: array[struct[uint16, uint16]]
       flags:
@@ -46,6 +63,62 @@ properties:
       type: byte
       flags:
         - readonly
+    - name: DeviceInterfaceSasSataSpeed
+      type: array[enum[com.ami.storage.brcm8.Enumerations.PhysicalDriveMaxSpeed]]
+      flags:
+        - readonly
+      description: >
+        Supported SAS/SATA link speeds on the controller's backend
+        (device-facing) interface. Ref: MR8_CTRL_STATIC_INFO.deviceInterface.
+    - name: DeviceInterfacePcieSpeed
+      type: array[enum[com.ami.storage.brcm8.Enumerations.PhysicalDriveMaxSpeed]]
+      flags:
+        - readonly
+      description: >
+        Supported PCIe link speeds on the controller's backend
+        (device-facing) interface. Ref: MR8_CTRL_STATIC_INFO.deviceInterface.
+    - name: SupportedDriveInterfaceTypes
+      type: array[enum[com.ami.storage.brcm8.Enumerations.PhysicalDriveInterfaceType]]
+      flags:
+        - readonly
+      description: >
+        Physical drive interface types the controller supports
+        (SAS/SATA/NVMe). Ref: MR8_CTRL_STATIC_INFO.pdSupport.
+    - name: SupportedDriveMediaTypes
+      type: array[enum[com.ami.storage.brcm8.Enumerations.PhysicalDriveMediaType]]
+      flags:
+        - readonly
+      description: >
+        Physical drive media types the controller supports (HDD/SSD).
+        Ref: MR8_CTRL_STATIC_INFO.pdSupport.
+    - name: SupportedLdDriveMixing
+      type: array[enum[com.ami.storage.brcm8.Enumerations.LdDriveMixingSupport]]
+      flags:
+        - readonly
+      description: >
+        Drive mixing rules allowed within a logical drive.
+        Ref: MR8_CTRL_STATIC_INFO.pdSupport.
+    - name: HardwarePresent
+      type: array[enum[com.ami.storage.brcm8.Enumerations.ControllerHardwarePresent]]
+      flags:
+        - readonly
+      description: >
+        Hardware components present on the controller.
+        Ref: MR8_CTRL_STATIC_INFO.hwPresent.
+    - name: PCISlotNumber
+      type: uint16
+      flags:
+        - readonly
+      description: >
+        PCIe slot number of this RAID controller in the server.
+        Special values: 0 = embedded, 0xffff = invalid/unknown.
+    - name: MaxSpans
+      type: uint16
+      flags:
+        - readonly
+      description: >
+        Maximum number of spans supported per logical drive.
+        Ref: MR8_CTRL_STATIC_INFO.supportedFWConfig.maxSpans.
     - name: Temperature
       type: struct[int32, string]
       flags:
@@ -117,6 +190,13 @@ properties:
       flags:
         - readonly
       description: Whether NVMe supports mixed strip size within a single array.
+    - name: SupportPlatformSecurity
+      type: boolean
+      flags:
+        - readonly
+      description: >
+        Whether the firmware supports Platform Security features.
+        Ref: MR8_CTRL_STATIC_INFO.adapterOperations.supportPlatformSecurity.
     - name: SupportedMaxPdCountOnRAIDType
       type: array[struct[enum[com.ami.storage.brcm8.Enumerations.LogicalDriveRaidType], int32]]
       flags:
@@ -482,7 +562,183 @@ properties:
       flags:
         - readonly
       description: Number of physical drives that have completed Patrol Read in the current cycle.
+    - name: ConsistencyCheckScheduleProperties
+      type: dict[string,variant[boolean,uint16,string,struct[uint16,enum[com.ami.storage.brcm8.Enumerations.FrequencyUnit]],array[enum[com.ami.storage.brcm8.Enumerations.FrequencyUnit]]]]
+      flags:
+        - readonly
+      description: >
+        Consistency Check (CC) schedule properties. Keys: "Enabled"
+        (boolean), "MaxConcurrentLD" (uint16), "NextExecutionTime" (string,
+        UTC "YYYY/MM/DD HH:MM:SS"), "ExecutionFrequency"/"ClearFrequency"/
+        "MaxFrequency" (each a struct of value (uint16) and unit
+        (enum[com.ami.storage.brcm8.Enumerations.FrequencyUnit])), and
+        "ExecutionFrequencySupportedUnits"/"ClearFrequencySupportedUnits"
+        (array of enum[com.ami.storage.brcm8.Enumerations.FrequencyUnit]).
+        Empty when unavailable.
+    - name: PatrolReadNextExec
+      type: uint64
+      flags:
+        - readonly
+      description: >
+        Time of the next scheduled Patrol Read execution, as a millisecond
+        timestamp (milliseconds since 1/1/1970 GMT). 0 means Patrol Read is
+        not scheduled / next execution time is not available.
+        Ref: MR8_PR_PROPERTIES.nextExec.
+    - name: PatrolReadExecFreqUnit
+      type: enum[com.ami.storage.brcm8.Enumerations.PatrolReadExecFreqUnit]
+      flags:
+        - readonly
+      description: >
+        Unit of the Patrol Read execution frequency (how often PR runs).
+        ("None", "Hour", "Day", "Week", "Unknown") Ref: MR8_PR_PROPERTIES.execFreq.
+    - name: PatrolReadExecFreqValue
+      type: uint16
+      flags:
+        - readonly
+      description: >
+        Value of the Patrol Read execution frequency, in units of
+        PatrolReadExecFreqUnit. 0 means the factory-default frequency.
+        Ref: MR8_PR_PROPERTIES.execFreq.
     - name: SupportedRAIDTypes
       type: array[enum[com.ami.storage.brcm8.Enumerations.LogicalDriveRaidType]]
       flags:
         - readonly
+    - name: SupportSafeStor
+      type: boolean
+      flags:
+        - readonly
+      description: >
+        Indicates whether FW managed security (SafeStor) is supported.
+    - name: SupportSafeStorSuggest
+      type: boolean
+      flags:
+        - readonly
+      description: >
+        Indicates whether FW supports security key/key-id suggestions.
+    - name: SupportLockKeyPerPD
+      type: boolean
+      flags:
+        - readonly
+      description: >
+        Indicates whether FW supports multiple lock keys (max one per PD) in EKMS mode.
+    - name: SupportPortableLockKey
+      type: boolean
+      flags:
+        - readonly
+      description: >
+        Indicates whether portable lock key is supported.
+    - name: SupportLKM
+      type: array[enum[com.ami.storage.brcm8.Enumerations.KeyManagementMode]]
+      flags:
+        - readonly
+      description: >
+        Local Key Management supported modes.
+    - name: SupportEKM
+      type: array[enum[com.ami.storage.brcm8.Enumerations.KeyManagementMode]]
+      flags:
+        - readonly
+      description: >
+        External Key Management supported modes.
+    - name: SupportLKMToEKM
+      type: boolean
+      flags:
+        - readonly
+      description: >
+        Indicates whether LKM to EKM switch is allowed.
+    - name: SupportEKMToLKM
+      type: boolean
+      flags:
+        - readonly
+      description: >
+        Indicates whether EKM to LKM switch is allowed.
+    - name: MaxKeyIdLength
+      type: uint16
+      flags:
+        - readonly
+      description: >
+        Maximum length of the key ID.
+    - name: MaxLockKeyLength
+      type: uint16
+      flags:
+        - readonly
+      description: >
+        Maximum length of the lock key.
+    - name: MaxSecretKeyLength
+      type: uint16
+      flags:
+        - readonly
+      description: >
+        Maximum length of the secret key. 0 means secret key is not supported.
+    - name: KeyProviderEKM
+      type: array[enum[com.ami.storage.brcm8.Enumerations.KeyProvider]]
+      flags:
+        - readonly
+      description: >
+        Boot time EKM key providers.
+    - name: KeyProviderSecret
+      type: array[enum[com.ami.storage.brcm8.Enumerations.KeyProvider]]
+      flags:
+        - readonly
+      description: >
+        Boot time secret key providers.
+    - name: LockKeyBinding
+      type: enum[com.ami.storage.brcm8.Enumerations.LockKeyBinding]
+      flags:
+        - readonly
+      description: >
+        Current lock key binding type.
+    - name: EKMStatus
+      type: array[enum[com.ami.storage.brcm8.Enumerations.EKMStatus]]
+      flags:
+        - readonly
+      description: >
+        EKM agents status.
+    - name: LockKeyId
+      type: string
+      flags:
+        - readonly
+      description: >
+        Key id of the controller lock key. Empty if the controller does not
+        have a lock key.
+    - name: SuggestedLockKey
+      type: string
+      flags:
+        - readonly
+      description: >
+        Lock key generated by the firmware on the last SuggestLockKey call.
+        Empty until SuggestLockKey has been called.
+    - name: SuggestedKeyId
+      type: string
+      flags:
+        - readonly
+      description: >
+        Key id generated by the firmware on the last SuggestKeyId call. Empty
+        until SuggestKeyId has been called.
+    - name: SupportEscrowKeyClear
+      type: boolean
+      flags:
+        - readonly
+      description: >
+        True when the firmware supports clearing the escrow keys. Callers must
+        check this before offering ClearEscrowKeys.
+    - name: SupportSIDOwnership
+      type: boolean
+      flags:
+        - readonly
+      description: >
+        True when the firmware takes ownership of the SID credential of SED
+        drives instead of leaving it at the drive default (MSID).
+    - name: SupportMakersAuthority
+      type: boolean
+      flags:
+        - readonly
+      description: >
+        True when the firmware supports the Admin SP makers authority for SED
+        drives.
+    - name: SupportSedPdFwDownloadMgmt
+      type: boolean
+      flags:
+        - readonly
+      description: >
+        True when the firmware supports locking and unlocking firmware download
+        on SED physical drives.

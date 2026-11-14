@@ -12,6 +12,13 @@ properties:
       type: uint64
       flags:
         - readonly
+    - name: PhysicalDriveBlockSizeBytes
+      type: uint64
+      flags:
+        - readonly
+      description: >
+        The block size (in bytes) of the physical drives that make up the
+        array.
     - name: BlockCount
       type: uint64
       flags:
