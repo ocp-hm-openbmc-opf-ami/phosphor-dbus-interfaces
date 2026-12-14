@@ -4,9 +4,7 @@ sdbusplus_current_path = 'com/ami/storage/Information'
 
 generated_sources += custom_target(
     'com/ami/storage/Information__cpp'.underscorify(),
-    input: [
-        '../../../../../yaml/com/ami/storage/Information.interface.yaml',
-    ],
+    input: ['../../../../../yaml/com/ami/storage/Information.interface.yaml'],
     output: [
         'common.hpp',
         'server.hpp',

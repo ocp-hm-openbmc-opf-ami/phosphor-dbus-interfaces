@@ -1,0 +1,18 @@
+description: >
+  This retrieves a filtered or customized list of managed D-Bus objects and their interfaces based on REP is enabled or disabled.
+
+methods:
+  - name: GetObjects
+    description: >
+      Get properties under provided Interface and Object Path.
+    parameters:
+      - name: InterfaceName
+        type: string
+        description: >
+          ethx
+    returns:
+      - name: objects
+        type: dict[object_path,dict[string,dict[string,variant[string,boolean,byte,uint16,uint32,uint64,int64,double,array[string],struct[boolean,string],array[struct[string, boolean, boolean, string]]]]]]
+        description: >
+          A dictionary where each key is an object path, and each value is a dictionary
+          mapping interface names to dictionaries of property names and values.

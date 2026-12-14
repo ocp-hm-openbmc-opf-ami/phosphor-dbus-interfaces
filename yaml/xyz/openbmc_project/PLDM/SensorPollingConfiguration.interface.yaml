@@ -14,3 +14,50 @@ properties:
       default: 200000
       errors:
           - xyz.openbmc_project.Common.Error.InvalidArgument
+
+methods:
+    - name: SetOemSensorPriority
+      description: >
+          Update OEM sensor priority namespace configuration for a UUID.
+
+          This method maps to IOtExtensionManager::setOemSensorPriority().
+      parameters:
+          - name: UUID
+            type: string
+            description: >
+                Terminus UUID string.
+
+          - name: SensorNameSpace
+            type: string
+            description: >
+                Sensor namespace path, for example
+                /xyz/openbmc_project/sensors/temperature/.
+
+          - name: Option
+            type: enum[self.NameSpaceOperation]
+            description: >
+                Operation selector for add/delete/reset/show.
+      errors:
+          - xyz.openbmc_project.Common.Error.InvalidArgument
+
+enumerations:
+    - name: NameSpaceOperation
+      description: >
+          Operation selector for OEM sensor priority namespace configuration.
+      values:
+          - name: AddNamespace
+            description: >
+                Add one sensor namespace to the UUID mapping.
+
+          - name: DeleteNamespace
+            description: >
+                Delete one sensor namespace from the UUID mapping.
+
+          - name: ResetNamespace
+            description: >
+                Clear all UUID namespace mappings.
+
+          - name: ShowNamespace
+            description: >
+                Show current namespaces for the UUID, or default namespaces if
+                there is no UUID mapping.

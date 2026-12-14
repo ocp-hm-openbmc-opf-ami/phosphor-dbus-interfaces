@@ -1,0 +1,160 @@
+description: >
+    Implement PLDM type 7 File Transfer functionalities.
+
+properties:
+    - name: FileName
+      type: string
+      description: >
+            FileName got from the PLDM type 2 File Descriptor PDR. 
+    - name: FileClassification
+      type: enum[self.FileClassification]
+      description: >
+            FileClassification got from the PLDM type 2 File Descriptor PDR. 
+    - name: OemFileClassification
+      type: byte
+      description: >
+            OemFileClassification got from the PLDM type 2 File Descriptor PDR. 
+    - name: FileCapabilities
+      type: uint16
+      description: >
+            FileCapabilities got from the PLDM type 2 File Descriptor PDR. 
+    - name: FileMaximumSize
+      type: uint32
+      description: >
+            FileMaximumSize got from the PLDM type 2 File Descriptor PDR.
+    - name: AssociatedNumericSensorId
+      type: uint16
+      description: >
+            Numeric SensorId who's entityInfo is associated with this File Descriptor PDR.
+    - name: AssociatedStateSensorId
+      type: uint16
+      description: >
+            State SensorId who's entityInfo is associated with this File Descriptor PDR.
+    - name: FilePath
+      type: string
+      description: >
+          Target path for the current or most recent file retrieval. The file
+          is ready for use when ReadStatus is Success or PartialData.
+      flags:
+          - readonly
+    - name: ReadStatus
+      type: enum[self.DfReadStatus]
+      description: >
+          Current state of the file retrieval operation.
+      flags:
+          - readonly
+
+methods:
+    - name: DfReadFiles
+      description: >
+          Start retrieving this device file in the background. If a retrieval
+          is already in progress, no additional retrieval is started. The
+          method returns the selected file path and the current read status.
+      returns:
+          - name: FilePath
+            type: string
+            description: >
+                Target path selected for the file retrieval. The file is ready
+                for use when ReadStatus is Success or PartialData.
+          - name: Status
+            type: enum[self.DfReadStatus]
+            description: >
+                Current state of the file retrieval operation.
+
+enumerations:
+    - name: DfReadStatus
+      description: >
+          State of a device file retrieval operation.
+      values:
+          - name: Idle
+            description: >
+                No file retrieval has been requested.
+          - name: InProgress
+            description: >
+                A file retrieval is in progress.
+          - name: Success
+            description: >
+                The file was retrieved successfully and FilePath is ready for
+                use.
+          - name: PartialData
+            description: >
+                The retrieval failed after some data was received. FilePath
+                contains the partial data that was retrieved successfully.
+          - name: NoData
+            description: >
+                The retrieval completed but no file data was available.
+          - name: Failed
+            description: >
+                The file retrieval or file storage operation failed.
+
+    - name: FileClassification
+      description: >
+          FileClassification got from the PLDM type 2 File Descriptor PDR 
+      values:
+          - name: OEM
+            description: >
+                If FileClassification is set to OEM, then OEMFileClassification
+                in this PDR shall not be the special value 0x00.
+
+          - name: BootLog
+            description: >
+                BootLog is a file classification that holds device initialization data (events) 
+                but has no additional entries after initialization completes.
+
+          - name: SerialTxFIFO
+            description: >
+                SerialTxFIFO is a streaming file classification where there is no expectation of 
+                retained data on the device after data is transmitted from the device (that publishes this PDR) 
+                to the receiver or upon FIFO queue overflow. 
+
+          - name: SerialRxFIFO
+            description: >
+                SerialRxFIFO:  is a streaming file classification where data is transmitted to the device (that publishes this PDR). 
+
+          - name: DiagnosticLog
+            description: >
+                DiagnosticLog is a variable length file where data can be appended
+                until the maximum storage limit is exceeded. This may combine BootLog,
+                but that is out of scope of this specification.
+
+          - name: CrashDumpFile
+            description: >
+                CrashDumpFile is a fixed length file written one time per crash event,
+                with specificity required for rapid diagnostics collection.
+
+          - name: SecurityLog
+            description: >
+                SecurityLog is a variable length file where data can be appended until
+                the maximum storage limit is exceeded and is dedicated for security
+                event data.
+
+          - name: FRUDataFile
+            description: >
+                FRUDataFile is a fixed length file that stores Field Replaceable Unit
+                (FRU) data, typically on add-in adapters.
+
+          - name: TelemetryDataFile
+            description: >
+                TelemetryDataFile is a fixed length file with random access and
+                frequent modification, typically used to record telemetry data.
+
+          - name: TelemetryDataLog
+            description: >
+                TelemetryDataLog is a variable length file where data can be appended,
+                and may be implemented as a streaming serial buffer or a circular
+                queue.
+
+          - name: OtherLog
+            description: >
+                OtherLog is a file classification that implies growth (appends) for
+                new event data.
+
+          - name: OtherFile
+            description: >
+                OtherFile is a file classification that implies write-once event data
+                with no growth after data is written.
+
+          - name: FileDirectory
+            description: >
+                FileDirectory indicates this PDR describes a directory and not an
+                individual file.

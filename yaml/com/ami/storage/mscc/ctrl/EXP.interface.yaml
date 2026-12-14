@@ -1,0 +1,10 @@
+description: >
+    This defines an expander count interface.
+
+properties:
+    - name: Count
+      type: uint32
+      flags:
+          - readonly
+      description: >
+          Number of expanders attached to this RAID controller.

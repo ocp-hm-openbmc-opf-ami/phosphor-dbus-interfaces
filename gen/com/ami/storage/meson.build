@@ -5,6 +5,8 @@ subdir('Information')
 subdir('RaidBrcm')
 subdir('RaidBrcm8')
 subdir('RaidMscc')
+subdir('brcm7_hba')
+subdir('brcm7_raid')
 subdir('brcm8')
 subdir('mscc')
 
@@ -37,9 +39,7 @@ generated_markdown += custom_target(
 
 generated_markdown += custom_target(
     'com/ami/storage/HbaBrcm__markdown'.underscorify(),
-    input: [
-        '../../../../yaml/com/ami/storage/HbaBrcm.interface.yaml',
-    ],
+    input: ['../../../../yaml/com/ami/storage/HbaBrcm.interface.yaml'],
     output: ['HbaBrcm.md'],
     depend_files: sdbusplusplus_depfiles,
     command: [
@@ -61,9 +61,7 @@ generated_markdown += custom_target(
 
 generated_markdown += custom_target(
     'com/ami/storage/Information__markdown'.underscorify(),
-    input: [
-        '../../../../yaml/com/ami/storage/Information.interface.yaml',
-    ],
+    input: ['../../../../yaml/com/ami/storage/Information.interface.yaml'],
     output: ['Information.md'],
     depend_files: sdbusplusplus_depfiles,
     command: [
@@ -85,9 +83,7 @@ generated_markdown += custom_target(
 
 generated_markdown += custom_target(
     'com/ami/storage/RaidBrcm__markdown'.underscorify(),
-    input: [
-        '../../../../yaml/com/ami/storage/RaidBrcm.interface.yaml',
-    ],
+    input: ['../../../../yaml/com/ami/storage/RaidBrcm.interface.yaml'],
     output: ['RaidBrcm.md'],
     depend_files: sdbusplusplus_depfiles,
     command: [
@@ -109,9 +105,7 @@ generated_markdown += custom_target(
 
 generated_markdown += custom_target(
     'com/ami/storage/RaidBrcm8__markdown'.underscorify(),
-    input: [
-        '../../../../yaml/com/ami/storage/RaidBrcm8.interface.yaml',
-    ],
+    input: ['../../../../yaml/com/ami/storage/RaidBrcm8.interface.yaml'],
     output: ['RaidBrcm8.md'],
     depend_files: sdbusplusplus_depfiles,
     command: [
@@ -133,9 +127,7 @@ generated_markdown += custom_target(
 
 generated_markdown += custom_target(
     'com/ami/storage/RaidMscc__markdown'.underscorify(),
-    input: [
-        '../../../../yaml/com/ami/storage/RaidMscc.interface.yaml',
-    ],
+    input: ['../../../../yaml/com/ami/storage/RaidMscc.interface.yaml'],
     output: ['RaidMscc.md'],
     depend_files: sdbusplusplus_depfiles,
     command: [

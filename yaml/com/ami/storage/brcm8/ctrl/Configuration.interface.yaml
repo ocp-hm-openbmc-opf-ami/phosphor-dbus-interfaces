@@ -26,6 +26,31 @@ methods:
       - com.ami.storage.Common.Error.InvalidArgument
       - com.ami.storage.Common.Error.InternalFailure
       - com.ami.storage.Common.Error.DeviceOrResourceBusy
+  - name: FlashPhysicalDriveFirmware
+    description: >
+      Update the microcode of one SAS, SATA or NVMe physical drive from the
+      image file at ImagePath on the BMC. For SAS and SATA drives the
+      controller first quiesces IO to the drive
+      (MR8_DCMD_PD_FW_DOWNLOAD_PREPARE), the image is sent in segments, IO is
+      resumed with MR8_DCMD_PD_FW_DOWNLOAD_COMPLETE, and the new microcode is
+      active immediately. NVMe drives receive the image through Firmware
+      Image Download and Firmware Commit (action 1) without a quiesce, and
+      the new firmware becomes active at the drive's next reset. The image
+      size must be a non-zero multiple of 512 bytes. Refused unless the
+      drive's AllowFwDownload property is true and FwDownloadLocked is false.
+      The completion is reported with the returned MessageId.
+    parameters:
+      - name: PdId
+        type: uint16
+      - name: ImagePath
+        type: string
+    returns:
+      - name: MessageId
+        type: uint64
+    errors:
+      - com.ami.storage.Common.Error.InvalidArgument
+      - com.ami.storage.Common.Error.InternalFailure
+      - com.ami.storage.Common.Error.DeviceOrResourceBusy
   - name: DeleteLd
     parameters:
       - name: LdId
@@ -558,6 +583,229 @@ methods:
         type: enum[com.ami.storage.brcm8.Enumerations.DiskWriteCachePolicy]
       - name: EnableBgi
         type: boolean
+    returns:
+      - name: MessageId
+        type: uint64
+    errors:
+      - com.ami.storage.Common.Error.InvalidArgument
+      - com.ami.storage.Common.Error.InternalFailure
+      - com.ami.storage.Common.Error.DeviceOrResourceBusy
+  - name: CreateControllerLockKey
+    description: >
+      First-time creation of controller lock key. Fails if controller already
+      has a lock key assigned. Used for LKM (Controller/User) and EKM (EKMS)
+      bindings.
+    parameters:
+      - name: KeyBinding
+        type: enum[com.ami.storage.brcm8.Enumerations.LockKeyBinding]
+      - name: KeyId
+        type: string
+      - name: LockKey
+        type: string
+      - name: SecretKey
+        type: string
+      - name: IsPortable
+        type: boolean
+    returns:
+      - name: MessageId
+        type: uint64
+    errors:
+      - com.ami.storage.Common.Error.InvalidArgument
+      - com.ami.storage.Common.Error.InternalFailure
+      - com.ami.storage.Common.Error.DeviceOrResourceBusy
+  - name: ApplyEKMSLockKey
+    description: >
+      Apply existing EKMS lock key to unlock controller. Used after reboot in
+      EKMS binding mode where the key is fetched from external KMS and
+      provided to the controller.
+    parameters:
+      - name: KeyId
+        type: string
+      - name: LockKey
+        type: string
+    returns:
+      - name: MessageId
+        type: uint64
+    errors:
+      - com.ami.storage.Common.Error.InvalidArgument
+      - com.ami.storage.Common.Error.InternalFailure
+      - com.ami.storage.Common.Error.DeviceOrResourceBusy
+  - name: DestroyControllerLockKey
+    description: >
+      Destroy the controller lock key and all available escrow keys (if any).
+      Fails if the controller does not have a lock key.
+    returns:
+      - name: MessageId
+        type: uint64
+    errors:
+      - com.ami.storage.Common.Error.InvalidArgument
+      - com.ami.storage.Common.Error.InternalFailure
+      - com.ami.storage.Common.Error.DeviceOrResourceBusy
+  - name: SetHostInfo
+    description: >
+      Set the host information of the controller (MR8_DCMD_CTRL_HOST_INFO_SET).
+      Only the EKM agent status can be set; the other host information fields
+      (PCI slot number, driver version, server serial number) keep their
+      current values.
+    parameters:
+      - name: EKMStatus
+        type: enum[com.ami.storage.brcm8.Enumerations.EKMStatus]
+    returns:
+      - name: MessageId
+        type: uint64
+    errors:
+      - com.ami.storage.Common.Error.InvalidArgument
+      - com.ami.storage.Common.Error.InternalFailure
+      - com.ami.storage.Common.Error.DeviceOrResourceBusy
+  - name: RekeyControllerLockKey
+    description: >
+      Change the key id, lock key or secret key of a controller that already
+      has a lock key. The existing lock key authenticates the request. Also
+      used to move between LKM and EKM bindings.
+    parameters:
+      - name: KeyBinding
+        type: enum[com.ami.storage.brcm8.Enumerations.LockKeyBinding]
+      - name: KeyId
+        type: string
+      - name: LockKey
+        type: string
+      - name: SecretKey
+        type: string
+      - name: ExistingLockKey
+        type: string
+      - name: IsPortable
+        type: boolean
+    returns:
+      - name: MessageId
+        type: uint64
+    errors:
+      - com.ami.storage.Common.Error.InvalidArgument
+      - com.ami.storage.Common.Error.InternalFailure
+      - com.ami.storage.Common.Error.DeviceOrResourceBusy
+  - name: SuggestLockKey
+    description: >
+      Ask the firmware to generate a random lock key. The result is published
+      on the SuggestedLockKey property of the controller once the method
+      completes.
+    returns:
+      - name: MessageId
+        type: uint64
+    errors:
+      - com.ami.storage.Common.Error.InvalidArgument
+      - com.ami.storage.Common.Error.InternalFailure
+      - com.ami.storage.Common.Error.DeviceOrResourceBusy
+  - name: SuggestKeyId
+    description: >
+      Ask the firmware to generate a random key id. The result is published on
+      the SuggestedKeyId property of the controller once the method completes.
+    returns:
+      - name: MessageId
+        type: uint64
+    errors:
+      - com.ami.storage.Common.Error.InvalidArgument
+      - com.ami.storage.Common.Error.InternalFailure
+      - com.ami.storage.Common.Error.DeviceOrResourceBusy
+  - name: ApplyControllerSecretKey
+    description: >
+      Provide the secret key that unlocks the controller during boot, when the
+      firmware indicates it through the IOCExceptions SecurityKey field. An
+      empty SecretKey tells the firmware to skip asking for the key during
+      boot. This is a boot-time command: on a fully booted controller the
+      firmware normally rejects it.
+    parameters:
+      - name: SecretKey
+        type: string
+    returns:
+      - name: MessageId
+        type: uint64
+    errors:
+      - com.ami.storage.Common.Error.InvalidArgument
+      - com.ami.storage.Common.Error.InternalFailure
+      - com.ami.storage.Common.Error.DeviceOrResourceBusy
+  - name: ClearEscrowKeys
+    description: >
+      Delete all escrow keys and their metadata. Drives whose key is one of the
+      escrow keys go back to the foreign locked state. Only available when
+      SupportEscrowKeyClear is true.
+    returns:
+      - name: MessageId
+        type: uint64
+    errors:
+      - com.ami.storage.Common.Error.InvalidArgument
+      - com.ami.storage.Common.Error.InternalFailure
+      - com.ami.storage.Common.Error.DeviceOrResourceBusy
+  - name: ApplyPhysicalDriveLockKey
+    description: >
+      Provide a lock key that unlocks physical drives, which is how foreign
+      secured drives are imported. The one key is applied to every drive in
+      PdIds; a drive that is already unlocked with a matching key id is not an
+      error. Every drive in the list must be an SED, and the controller must
+      support SafeStor.
+    parameters:
+      - name: PdIds
+        type: array[uint16]
+      - name: KeyBinding
+        type: enum[com.ami.storage.brcm8.Enumerations.LockKeyBinding]
+      - name: KeyId
+        type: string
+      - name: LockKey
+        type: string
+    returns:
+      - name: MessageId
+        type: uint64
+    errors:
+      - com.ami.storage.Common.Error.InvalidArgument
+      - com.ami.storage.Common.Error.InternalFailure
+      - com.ami.storage.Common.Error.DeviceOrResourceBusy
+  - name: ReprovisionPhysicalDrive
+    description: >
+      Transition an SED back to unsecured and unlocked. The firmware
+      cryptographically erases the drive as part of this, whatever state it was
+      in, so ALL DATA ON THE DRIVE IS LOST. This is the documented way to
+      release a drive that firmware still counts as a secure device, which
+      otherwise blocks DestroyControllerLockKey. Leave Psid empty for the plain
+      reprovision; supply the drive's PSID to use the reprovisionWithPSID
+      variant. Refused unless the matching AllowReprovision or
+      AllowReprovisionWithPSID property is true.
+    parameters:
+      - name: PdId
+        type: uint16
+      - name: Psid
+        type: string
+    returns:
+      - name: MessageId
+        type: uint64
+    errors:
+      - com.ami.storage.Common.Error.InvalidArgument
+      - com.ami.storage.Common.Error.InternalFailure
+      - com.ami.storage.Common.Error.DeviceOrResourceBusy
+  - name: SecureUnconfiguredPhysicalDrive
+    description: >
+      Enable firmware-managed security (SafeStor) on an unconfigured SED.
+      Requires the drive's AllowEnableSecurity to be true, which in turn
+      requires the controller to hold a lock key. Set CryptoErase to also
+      cryptographically erase the drive while enabling security, which destroys
+      its data.
+    parameters:
+      - name: PdId
+        type: uint16
+      - name: CryptoErase
+        type: boolean
+    returns:
+      - name: MessageId
+        type: uint64
+    errors:
+      - com.ami.storage.Common.Error.InvalidArgument
+      - com.ami.storage.Common.Error.InternalFailure
+      - com.ami.storage.Common.Error.DeviceOrResourceBusy
+  - name: SecureAdvHostPhysicalDrive
+    description: >
+      Enable firmware-managed security (SafeStor) on an Adv-HostPD SED.
+      Requires the controller's EnableSafeStorOnAdvHostPD property to be true
+      and the drive's AllowEnableSecurity to be true.
+    parameters:
+      - name: PdId
+        type: uint16
     returns:
       - name: MessageId
         type: uint64

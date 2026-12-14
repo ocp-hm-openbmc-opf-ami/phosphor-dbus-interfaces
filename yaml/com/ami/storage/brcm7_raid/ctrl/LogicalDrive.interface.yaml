@@ -1,0 +1,130 @@
+description: >
+    This defines a logical drive info interface for Broadcom SL7.
+
+properties:
+    - name: Id
+      type: uint16
+      flags:
+        - readonly
+      description: >
+        The logical drive ID.
+    - name: Name
+      type: string
+      flags:
+        - readonly
+      description: >
+        The logical drive name.
+    - name: RAIDType
+      type: enum[com.ami.storage.brcm7_raid.Enumerations.LogicalDriveRaidType]
+      flags:
+        - readonly
+      description: >
+        The RAID level.
+    - name: StripSizeBytes
+      type: uint64
+      flags:
+        - readonly
+      description: >
+        Strip size in bytes.
+    - name: CapacityBytes
+      type: uint64
+      flags:
+        - readonly
+      description: >
+        Capacity in bytes.
+    - name: AccessPolicy
+      type: enum[com.ami.storage.brcm7_raid.Enumerations.LogicalDriveAccessOptions]
+      flags:
+        - readonly
+      description: >
+        Access policy of the volume.
+    - name: ReadCachePolicy
+      type: enum[com.ami.storage.brcm7_raid.Enumerations.LdReadCachePolicy]
+      flags:
+        - readonly
+      description: >
+        Read cache policy.
+    - name: WriteCachePolicy
+      type: enum[com.ami.storage.brcm7_raid.Enumerations.LdWriteCachePolicy]
+      flags:
+        - readonly
+      description: >
+        Write cache policy.
+    - name: DiskWriteCachePolicy
+      type: enum[com.ami.storage.brcm7_raid.Enumerations.DiskWriteCachePolicy]
+      flags:
+        - readonly
+      description: >
+        Disk cache policy setting.
+    - name: CachePolicy
+      type: enum[com.ami.storage.brcm7_raid.Enumerations.IoPolicy]
+      flags:
+        - readonly
+      description: >
+        IO policy.
+    - name: Percentage
+      type: byte
+      flags:
+        - readonly
+      description: >
+        Current operation progress percentage.
+    - name: Health
+      type: enum[com.ami.storage.brcm7_raid.Enumerations.Health]
+      flags:
+        - readonly
+      description: >
+        Overall logical drive health.
+    - name: BadBlockStatus
+      type: enum[com.ami.storage.brcm7_raid.Enumerations.BadBlockStatus]
+      flags:
+        - readonly
+      description: >
+        Whether the bad block table is empty or not.
+    - name: DefaultWriteCachePolicyType
+      type: enum[com.ami.storage.brcm7_raid.Enumerations.LdWriteCachePolicy]
+      flags:
+        - readonly
+      description: >
+        Default write cache policy.
+    - name: EnableBgi
+      type: boolean
+      flags:
+        - readonly
+      description: >
+        Whether background initialization is enabled.
+    - name: InitializeType
+      type: enum[com.ami.storage.brcm7_raid.Enumerations.InitializationMode]
+      flags:
+        - readonly
+      description: >
+        Initialization state of the logical drive.
+    - name: IsEPD
+      type: boolean
+      flags:
+        - readonly
+      description: >
+        Whether this is an EPD logical drive.
+    - name: Operation
+      type: enum[com.ami.storage.brcm7_raid.Enumerations.LogicalDriveCurrentOperation]
+      flags:
+        - readonly
+      description: >
+        Current ongoing operation.
+    - name: DataPdList
+      type: array[uint16]
+      flags:
+        - readonly
+      description: >
+        Member physical drive device IDs.
+    - name: DeviceGroup
+      type: array[uint16]
+      flags:
+        - readonly
+      description: >
+        Device group (array IDs per span).
+    - name: State
+      type: enum[com.ami.storage.brcm7_raid.Enumerations.LogicalDriveState]
+      flags:
+        - readonly
+      description: >
+        The logical drive state.

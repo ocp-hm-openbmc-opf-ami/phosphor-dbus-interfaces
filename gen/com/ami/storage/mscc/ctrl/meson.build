@@ -5,11 +5,18 @@ subdir('BBU')
 subdir('BackupBattery')
 subdir('Configuration')
 subdir('Controller')
+subdir('EXP')
+subdir('Expander')
 subdir('LD')
 subdir('LogicalDrive')
+subdir('NVME')
+subdir('NvmeSlot')
 subdir('PD')
 subdir('PhysicalDrive')
 subdir('SmartInfo')
+subdir('Topology')
+subdir('TopologyDev')
+subdir('TopologyPhy')
 
 sdbusplus_current_path = 'com/ami/storage/mscc/ctrl'
 
@@ -158,6 +165,54 @@ generated_markdown += custom_target(
 )
 
 generated_markdown += custom_target(
+    'com/ami/storage/mscc/ctrl/EXP__markdown'.underscorify(),
+    input: [
+        '../../../../../../yaml/com/ami/storage/mscc/ctrl/EXP.interface.yaml',
+    ],
+    output: ['EXP.md'],
+    depend_files: sdbusplusplus_depfiles,
+    command: [
+        sdbuspp_gen_meson_prog,
+        '--command',
+        'markdown',
+        '--output',
+        meson.current_build_dir(),
+        '--tool',
+        sdbusplusplus_prog,
+        '--directory',
+        meson.current_source_dir() / '../../../../../../yaml',
+        'com/ami/storage/mscc/ctrl/EXP',
+    ],
+    install: should_generate_markdown,
+    install_dir: [inst_markdown_dir / sdbusplus_current_path],
+    build_by_default: should_generate_markdown,
+)
+
+generated_markdown += custom_target(
+    'com/ami/storage/mscc/ctrl/Expander__markdown'.underscorify(),
+    input: [
+        '../../../../../../yaml/com/ami/storage/mscc/ctrl/Expander.interface.yaml',
+    ],
+    output: ['Expander.md'],
+    depend_files: sdbusplusplus_depfiles,
+    command: [
+        sdbuspp_gen_meson_prog,
+        '--command',
+        'markdown',
+        '--output',
+        meson.current_build_dir(),
+        '--tool',
+        sdbusplusplus_prog,
+        '--directory',
+        meson.current_source_dir() / '../../../../../../yaml',
+        'com/ami/storage/mscc/ctrl/Expander',
+    ],
+    install: should_generate_markdown,
+    install_dir: [inst_markdown_dir / sdbusplus_current_path],
+    build_by_default: should_generate_markdown,
+)
+
+generated_markdown += custom_target(
     'com/ami/storage/mscc/ctrl/LD__markdown'.underscorify(),
     input: [
         '../../../../../../yaml/com/ami/storage/mscc/ctrl/LD.interface.yaml',
@@ -199,6 +254,54 @@ generated_markdown += custom_target(
         '--directory',
         meson.current_source_dir() / '../../../../../../yaml',
         'com/ami/storage/mscc/ctrl/LogicalDrive',
+    ],
+    install: should_generate_markdown,
+    install_dir: [inst_markdown_dir / sdbusplus_current_path],
+    build_by_default: should_generate_markdown,
+)
+
+generated_markdown += custom_target(
+    'com/ami/storage/mscc/ctrl/NVME__markdown'.underscorify(),
+    input: [
+        '../../../../../../yaml/com/ami/storage/mscc/ctrl/NVME.interface.yaml',
+    ],
+    output: ['NVME.md'],
+    depend_files: sdbusplusplus_depfiles,
+    command: [
+        sdbuspp_gen_meson_prog,
+        '--command',
+        'markdown',
+        '--output',
+        meson.current_build_dir(),
+        '--tool',
+        sdbusplusplus_prog,
+        '--directory',
+        meson.current_source_dir() / '../../../../../../yaml',
+        'com/ami/storage/mscc/ctrl/NVME',
+    ],
+    install: should_generate_markdown,
+    install_dir: [inst_markdown_dir / sdbusplus_current_path],
+    build_by_default: should_generate_markdown,
+)
+
+generated_markdown += custom_target(
+    'com/ami/storage/mscc/ctrl/NvmeSlot__markdown'.underscorify(),
+    input: [
+        '../../../../../../yaml/com/ami/storage/mscc/ctrl/NvmeSlot.interface.yaml',
+    ],
+    output: ['NvmeSlot.md'],
+    depend_files: sdbusplusplus_depfiles,
+    command: [
+        sdbuspp_gen_meson_prog,
+        '--command',
+        'markdown',
+        '--output',
+        meson.current_build_dir(),
+        '--tool',
+        sdbusplusplus_prog,
+        '--directory',
+        meson.current_source_dir() / '../../../../../../yaml',
+        'com/ami/storage/mscc/ctrl/NvmeSlot',
     ],
     install: should_generate_markdown,
     install_dir: [inst_markdown_dir / sdbusplus_current_path],
@@ -277,48 +380,75 @@ generated_markdown += custom_target(
     build_by_default: should_generate_markdown,
 )
 
-subdir('Topology')
-generated_others += custom_target(
+generated_markdown += custom_target(
     'com/ami/storage/mscc/ctrl/Topology__markdown'.underscorify(),
-    input: [ '../../../../../../yaml/com/ami/storage/mscc/ctrl/Topology.interface.yaml',  ],
-    output: [ 'Topology.md' ],
+    input: [
+        '../../../../../../yaml/com/ami/storage/mscc/ctrl/Topology.interface.yaml',
+    ],
+    output: ['Topology.md'],
     depend_files: sdbusplusplus_depfiles,
     command: [
-        sdbuspp_gen_meson_prog, '--command', 'markdown',
-        '--output', meson.current_build_dir(),
-        '--tool', sdbusplusplus_prog,
-        '--directory', meson.current_source_dir() / '../../../../../../yaml',
+        sdbuspp_gen_meson_prog,
+        '--command',
+        'markdown',
+        '--output',
+        meson.current_build_dir(),
+        '--tool',
+        sdbusplusplus_prog,
+        '--directory',
+        meson.current_source_dir() / '../../../../../../yaml',
         'com/ami/storage/mscc/ctrl/Topology',
     ],
+    install: should_generate_markdown,
+    install_dir: [inst_markdown_dir / sdbusplus_current_path],
+    build_by_default: should_generate_markdown,
 )
 
-subdir('TopologyPhy')
-generated_others += custom_target(
-    'com/ami/storage/mscc/ctrl/TopologyPhy__markdown'.underscorify(),
-    input: [ '../../../../../../yaml/com/ami/storage/mscc/ctrl/TopologyPhy.interface.yaml',  ],
-    output: [ 'TopologyPhy.md' ],
-    depend_files: sdbusplusplus_depfiles,
-    command: [
-        sdbuspp_gen_meson_prog, '--command', 'markdown',
-        '--output', meson.current_build_dir(),
-        '--tool', sdbusplusplus_prog,
-        '--directory', meson.current_source_dir() / '../../../../../../yaml',
-        'com/ami/storage/mscc/ctrl/TopologyPhy',
-    ],
-)
-
-subdir('TopologyDev')
-generated_others += custom_target(
+generated_markdown += custom_target(
     'com/ami/storage/mscc/ctrl/TopologyDev__markdown'.underscorify(),
-    input: [ '../../../../../../yaml/com/ami/storage/mscc/ctrl/TopologyDev.interface.yaml',  ],
-    output: [ 'TopologyDev.md' ],
+    input: [
+        '../../../../../../yaml/com/ami/storage/mscc/ctrl/TopologyDev.interface.yaml',
+    ],
+    output: ['TopologyDev.md'],
     depend_files: sdbusplusplus_depfiles,
     command: [
-        sdbuspp_gen_meson_prog, '--command', 'markdown',
-        '--output', meson.current_build_dir(),
-        '--tool', sdbusplusplus_prog,
-        '--directory', meson.current_source_dir() / '../../../../../../yaml',
+        sdbuspp_gen_meson_prog,
+        '--command',
+        'markdown',
+        '--output',
+        meson.current_build_dir(),
+        '--tool',
+        sdbusplusplus_prog,
+        '--directory',
+        meson.current_source_dir() / '../../../../../../yaml',
         'com/ami/storage/mscc/ctrl/TopologyDev',
     ],
+    install: should_generate_markdown,
+    install_dir: [inst_markdown_dir / sdbusplus_current_path],
+    build_by_default: should_generate_markdown,
+)
+
+generated_markdown += custom_target(
+    'com/ami/storage/mscc/ctrl/TopologyPhy__markdown'.underscorify(),
+    input: [
+        '../../../../../../yaml/com/ami/storage/mscc/ctrl/TopologyPhy.interface.yaml',
+    ],
+    output: ['TopologyPhy.md'],
+    depend_files: sdbusplusplus_depfiles,
+    command: [
+        sdbuspp_gen_meson_prog,
+        '--command',
+        'markdown',
+        '--output',
+        meson.current_build_dir(),
+        '--tool',
+        sdbusplusplus_prog,
+        '--directory',
+        meson.current_source_dir() / '../../../../../../yaml',
+        'com/ami/storage/mscc/ctrl/TopologyPhy',
+    ],
+    install: should_generate_markdown,
+    install_dir: [inst_markdown_dir / sdbusplus_current_path],
+    build_by_default: should_generate_markdown,
 )
 

@@ -1,0 +1,261 @@
+description: >
+    This defines a Broadcom (SL7) RAID controller object exposed by
+    storage-mgmt. Properties are populated from the raid-brcm daemon.
+
+properties:
+    - name: Id
+      type: uint32
+      flags:
+        - readonly
+      description: >
+        Globally unique controller ID assigned by storage-mgmt. The
+        upper byte encodes the backend (PCIe/I2C); the lower 24 bits
+        carry the local controller index reported by the raid-brcm
+        daemon.
+    - name: Model
+      type: string
+      flags:
+        - readonly
+      description: >
+        Controller model name.
+    - name: SerialNumber
+      type: string
+      flags:
+        - readonly
+      description: >
+        Controller serial number.
+    - name: FirmwareVersion
+      type: string
+      flags:
+        - readonly
+      description: >
+        Controller firmware version.
+    - name: PackageVersion
+      type: string
+      flags:
+        - readonly
+      description: >
+        Package version string.
+    - name: BIOSVersion
+      type: string
+      flags:
+        - readonly
+      description: >
+        BIOS version string.
+    - name: PCI
+      type: array[struct[uint16, uint16]]
+      flags:
+        - readonly
+      description: >
+        PCI IDs as (vendor, device) and (subsystem vendor, subsystem
+        device) tuples.
+    - name: MemorySize
+      type: uint16
+      flags:
+        - readonly
+      description: >
+        On-board memory size in MiB.
+    - name: CacheSize
+      type: uint16
+      flags:
+        - readonly
+      description: >
+        Cache memory size in MiB.
+    - name: Temperature
+      type: struct[int32, string]
+      flags:
+        - readonly
+      description: >
+        Controller temperature as (value, unit).
+    - name: Health
+      type: enum[com.ami.storage.brcm7_raid.Enumerations.Health]
+      flags:
+        - readonly
+      description: >
+        Overall controller health.
+    - name: UEFIVersion
+      type: string
+      flags:
+        - readonly
+      description: >
+        UEFI version string.
+    - name: SEEPROMVersion
+      type: string
+      flags:
+        - readonly
+      description: >
+        SEEPROM version string.
+    - name: CPLDVersion
+      type: string
+      flags:
+        - readonly
+      description: >
+        CPLD version string.
+    - name: NVDATAVersion
+      type: string
+      flags:
+        - readonly
+      description: >
+        NVDATA version string.
+    - name: UID
+      type: string
+      flags:
+        - readonly
+      description: >
+        Unique identifier (vendor + serial).
+    - name: RebuildRate
+      type: byte
+      flags:
+        - readonly
+      description: >
+        Rebuild rate (percentage).
+    - name: PatrolReadRate
+      type: byte
+      flags:
+        - readonly
+      description: >
+        Patrol read rate (percentage).
+    - name: BgiRate
+      type: byte
+      flags:
+        - readonly
+      description: >
+        Background initialization rate (percentage).
+    - name: ConsistencyCheckRate
+      type: byte
+      flags:
+        - readonly
+      description: >
+        Consistency check rate (percentage).
+    - name: ReconstructionRate
+      type: byte
+      flags:
+        - readonly
+      description: >
+        Reconstruction rate (percentage).
+    - name: EnableJbod
+      type: boolean
+      flags:
+        - readonly
+      description: >
+        Whether JBOD mode is enabled.
+    - name: EnableSSDPatrolRead
+      type: boolean
+      flags:
+        - readonly
+      description: >
+        Whether SSD patrol read is enabled.
+    - name: EnableCopyBack
+      type: boolean
+      flags:
+        - readonly
+      description: >
+        Whether copyback is enabled.
+    - name: EnableCopyBackOnHDDSMARTer
+      type: boolean
+      flags:
+        - readonly
+      description: >
+        Whether copyback on HDD SMART error is enabled.
+    - name: EnableCopyBackOnSSDSMARTer
+      type: boolean
+      flags:
+        - readonly
+      description: >
+        Whether copyback on SSD SMART error is enabled.
+    - name: CurrentPersonality
+      type: enum[com.ami.storage.brcm7_raid.Enumerations.Personality]
+      flags:
+        - readonly
+      description: >
+        Current controller personality mode.
+    - name: RequestedPersonality
+      type: enum[com.ami.storage.brcm7_raid.Enumerations.Personality]
+      flags:
+        - readonly
+      description: >
+        Requested controller personality mode.
+    - name: SupportedPersonality
+      type: array[enum[com.ami.storage.brcm7_raid.Enumerations.Personality]]
+      flags:
+        - readonly
+      description: >
+        Supported personality modes.
+    - name: SupportedMaxPdCount
+      type: uint32
+      flags:
+        - readonly
+      description: >
+        Maximum physical device count.
+    - name: MaxLogicalDevicesCount
+      type: uint32
+      flags:
+        - readonly
+      description: >
+        Maximum logical device count.
+    - name: MaxPhysicalDevicesCountPerLogicalDevices
+      type: uint32
+      flags:
+        - readonly
+      description: >
+        Maximum physical devices per logical device.
+    - name: PatrolReadStatus
+      type: enum[com.ami.storage.brcm7_raid.Enumerations.PatrolReadState]
+      flags:
+        - readonly
+      description: >
+        Current patrol read state.
+    - name: PatrolReadNumIteration
+      type: uint32
+      flags:
+        - readonly
+      description: >
+        Number of patrol read iterations completed.
+    - name: PatrolReadNumPdDone
+      type: uint16
+      flags:
+        - readonly
+      description: >
+        Number of PDs that completed patrol read in current cycle.
+    - name: PatrolReadMode
+      type: enum[com.ami.storage.brcm7_raid.Enumerations.PatrolReadMode]
+      flags:
+        - readonly
+      description: >
+        Patrol read operational mode.
+    - name: PatrolReadIncludeOption
+      type: enum[com.ami.storage.brcm7_raid.Enumerations.PatrolReadIncludeOption]
+      flags:
+        - readonly
+      description: >
+        Patrol read include option (HDD/SSD).
+    - name: SupportedRAIDTypes
+      type: array[enum[com.ami.storage.brcm7_raid.Enumerations.LogicalDriveRaidType]]
+      flags:
+        - readonly
+      description: >
+        Supported RAID levels.
+    - name: SupportedStripSize
+      type: array[uint64]
+      flags:
+        - readonly
+      description: >
+        Supported strip sizes in bytes.
+    - name: OOBMode
+      type: string
+      flags:
+        - readonly
+      description: >
+        Out-of-band management mode (PCIe or I2C).
+    - name: SupportedMaxPdCountOnRAIDType
+      type: array[struct[enum[com.ami.storage.brcm7_raid.Enumerations.LogicalDriveRaidType], int32]]
+      flags:
+        - readonly
+      description: >
+        Supported maximum physical drive count on each RAID type.
+    - name: SupportedMinPdCountOnRAIDType
+      type: array[struct[enum[com.ami.storage.brcm7_raid.Enumerations.LogicalDriveRaidType], int32]]
+      flags:
+        - readonly
+      description: >
+        Supported minimum physical drive count on each RAID type.

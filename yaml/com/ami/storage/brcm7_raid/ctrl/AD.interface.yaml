@@ -1,0 +1,10 @@
+description: >
+    This defines an array drive count interface for Broadcom SL7.
+
+properties:
+    - name: Count
+      type: uint32
+      flags:
+          - readonly
+      description: >
+          Number of array drives.

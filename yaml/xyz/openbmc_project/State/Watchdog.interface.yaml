@@ -47,7 +47,7 @@ properties:
     - name: PreTimeoutInterval
       type: byte
       description: >
-          Pre Time interval to arm the watchdog, in milli-second.
+          Pre Time interval to arm the watchdog, in second.
       default: 0
     - name: Interval
       type: uint64
@@ -143,3 +143,11 @@ signals:
             type: enum[self.Action]
             description: >
                 The action taken during the watchdog timeout event.
+    - name: PreTimeoutInterruptOccurred
+      description: >
+          Watchdog pre-timeout interrupt event signal
+      properties:
+          - name: Action
+            type: enum[self.PreTimeoutInterruptAction]
+            description: >
+                The pre-timeout interrupt action that occurred.

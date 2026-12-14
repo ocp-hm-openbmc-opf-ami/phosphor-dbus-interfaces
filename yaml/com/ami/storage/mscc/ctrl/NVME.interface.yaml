@@ -1,0 +1,11 @@
+description: >
+    This defines an NVMe PCIe slot count interface.
+
+properties:
+    - name: Count
+      type: uint32
+      flags:
+          - readonly
+      description: >
+          Number of NVMe PCIe slots reported by the controller,
+          including both managed and unmanaged slots.

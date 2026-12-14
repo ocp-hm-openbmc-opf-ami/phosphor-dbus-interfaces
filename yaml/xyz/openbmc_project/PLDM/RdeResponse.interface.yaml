@@ -41,3 +41,7 @@ properties:
       type: string
       description: >
           The response body of the operation.
+    - name: OpStatus
+      type: string
+      description: >
+          The status of the operation.

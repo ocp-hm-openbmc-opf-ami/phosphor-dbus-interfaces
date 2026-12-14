@@ -1,0 +1,124 @@
+description: >
+    This defines a Broadcom SL7 HBA controller object exposed by
+    storage-mgmt. Properties are populated from the hba-brcm daemon.
+
+properties:
+    - name: Id
+      type: uint32
+      flags:
+        - readonly
+      description: >
+        Globally unique controller ID assigned by storage-mgmt. The
+        upper byte encodes the backend (PCIe/I2C); the lower 24 bits
+        carry the local controller index reported by the hba-brcm
+        daemon.
+    - name: Model
+      type: string
+      flags:
+        - readonly
+      description: >
+        Controller model name.
+    - name: SerialNumber
+      type: string
+      flags:
+        - readonly
+      description: >
+        Controller serial number.
+    - name: FirmwareVersion
+      type: string
+      flags:
+        - readonly
+      description: >
+        Controller firmware version.
+    - name: PackageVersion
+      type: string
+      flags:
+        - readonly
+      description: >
+        Package version string.
+    - name: BIOSVersion
+      type: string
+      flags:
+        - readonly
+      description: >
+        BIOS version string.
+    - name: PCI
+      type: array[struct[uint16, uint16]]
+      flags:
+        - readonly
+      description: >
+        PCI IDs as (vendor, device) and (subsystem vendor, subsystem
+        device) tuples.
+    - name: Temperature
+      type: struct[int32, string]
+      flags:
+        - readonly
+      description: >
+        Controller temperature as (value, unit).
+    - name: SupportedMaxPdCount
+      type: uint32
+      flags:
+        - readonly
+      description: >
+        Maximum number of physical drives supported.
+    - name: Health
+      type: enum[com.ami.storage.brcm7_hba.Enumerations.Health]
+      flags:
+        - readonly
+      description: >
+        Overall controller health.
+    - name: UEFIVersion
+      type: string
+      flags:
+        - readonly
+      description: >
+        UEFI version string.
+    - name: SEEPROMVersion
+      type: string
+      flags:
+        - readonly
+      description: >
+        SEEPROM version string.
+    - name: CPLDVersion
+      type: string
+      flags:
+        - readonly
+      description: >
+        CPLD version string.
+    - name: NVDATAVersion
+      type: string
+      flags:
+        - readonly
+      description: >
+        NVDATA version string.
+    - name: UID
+      type: string
+      flags:
+        - readonly
+      description: >
+        Controller unique identifier.
+    - name: MemorySize
+      type: uint16
+      flags:
+        - readonly
+      description: >
+        On-board memory size in MiB.
+    - name: CacheSize
+      type: uint16
+      flags:
+        - readonly
+      description: >
+        Total cache memory size in MiB.
+    - name: OOBMode
+      type: string
+      flags:
+        - readonly
+      description: >
+        Out-of-band management mode (PCIe or I2C).
+    - name: DeviceInterfaces
+      type: array[string]
+      flags:
+        - readonly
+      description: >
+        Supported device interface types/speeds reported by the
+        controller (e.g. SAS_12G, SATA_6G).
