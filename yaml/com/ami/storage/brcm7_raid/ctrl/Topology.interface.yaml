@@ -1,0 +1,10 @@
+description: >
+    Topology summary for a Broadcom SL7 RAID controller.
+
+properties:
+    - name: NodeCount
+      type: uint16
+      flags:
+          - readonly
+      description: >
+          Number of topology nodes reported by the controller.

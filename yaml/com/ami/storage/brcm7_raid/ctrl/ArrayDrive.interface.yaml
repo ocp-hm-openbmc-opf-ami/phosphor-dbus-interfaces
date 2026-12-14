@@ -1,0 +1,46 @@
+description: >
+    This defines an array drive info interface for Broadcom SL7.
+
+properties:
+    - name: Id
+      type: uint16
+      flags:
+          - readonly
+      description: >
+          Array drive identifier.
+    - name: CapacityBytes
+      type: uint64
+      flags:
+          - readonly
+      description: >
+          Size of the smallest physical drive in the array (block count).
+    - name: DataPdList
+      type: array[uint16]
+      flags:
+          - readonly
+      description: >
+          Member physical drive IDs.
+    - name: ArrayRef
+      type: uint16
+      flags:
+          - readonly
+      description: >
+          Array reference tag.
+    - name: BlockCount
+      type: uint64
+      flags:
+          - readonly
+      description: >
+          Block count of the smallest physical drive in the array.
+    - name: BlockSizeBytes
+      type: uint64
+      flags:
+          - readonly
+      description: >
+          Block size in bytes.
+    - name: SparePdList
+      type: array[uint16]
+      flags:
+          - readonly
+      description: >
+          Spare physical drive device IDs (from PD info).

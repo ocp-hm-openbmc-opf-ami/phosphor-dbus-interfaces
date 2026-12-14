@@ -4,9 +4,7 @@ sdbusplus_current_path = 'com/ami/storage/HbaBrcm'
 
 generated_sources += custom_target(
     'com/ami/storage/HbaBrcm__cpp'.underscorify(),
-    input: [
-        '../../../../../yaml/com/ami/storage/HbaBrcm.interface.yaml',
-    ],
+    input: ['../../../../../yaml/com/ami/storage/HbaBrcm.interface.yaml'],
     output: [
         'common.hpp',
         'server.hpp',

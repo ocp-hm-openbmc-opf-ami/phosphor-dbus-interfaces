@@ -1,0 +1,148 @@
+description: >
+    This defines a physical drive info interface for Broadcom SL7.
+
+properties:
+    - name: Id
+      type: uint16
+      flags:
+        - readonly
+      description: >
+        The device ID of the drive.
+    - name: Slot
+      type: string
+      flags:
+        - readonly
+      description: >
+        The slot number of the drive.
+    - name: MediaType
+      type: enum[com.ami.storage.brcm7_raid.Enumerations.PhysicalDriveMediaType]
+      flags:
+        - readonly
+      description: >
+        The media type of the drive.
+    - name: InterfaceType
+      type: enum[com.ami.storage.brcm7_raid.Enumerations.PhysicalDriveInterfaceType]
+      flags:
+        - readonly
+      description: >
+        The interface type of the drive.
+    - name: State
+      type: enum[com.ami.storage.brcm7_raid.Enumerations.PhysicalDriveState]
+      flags:
+        - readonly
+      description: >
+        The current state of the drive.
+    - name: ProductId
+      type: string
+      flags:
+        - readonly
+      description: >
+        Product identification string.
+    - name: SerialNumber
+      type: string
+      flags:
+        - readonly
+      description: >
+        Drive serial number.
+    - name: Revision
+      type: string
+      flags:
+        - readonly
+      description: >
+        Drive firmware revision.
+    - name: BlockCount
+      type: uint64
+      flags:
+        - readonly
+      description: >
+        Raw capacity in blocks.
+    - name: BlockSizeBytes
+      type: uint64
+      flags:
+        - readonly
+      description: >
+        Block size in bytes.
+    - name: CapableSpeedGbs
+      type: double
+      flags:
+        - readonly
+      description: >
+        Maximum capable link speed in Gb/s.
+    - name: Temperature
+      type: struct[int32, string]
+      flags:
+        - readonly
+      description: >
+        Drive temperature as (value, unit).
+    - name: PowerState
+      type: enum[com.ami.storage.brcm7_raid.Enumerations.PhysicalDrivePowerState]
+      flags:
+        - readonly
+      description: >
+        Drive power state.
+    - name: SpareType
+      type: enum[com.ami.storage.brcm7_raid.Enumerations.SpareType]
+      flags:
+        - readonly
+      description: >
+        Hot spare type of the drive.
+    - name: FailurePredicted
+      type: boolean
+      flags:
+        - readonly
+      description: >
+        Whether the drive currently predicts a failure in the near future.
+    - name: FailurePredictedCount
+      type: uint32
+      flags:
+        - readonly
+      description: >
+        Predictive failure event count.
+    - name: CapacityBytes
+      type: uint64
+      flags:
+        - readonly
+      description: >
+        Capacity in bytes (blockCount * blockSize).
+    - name: Health
+      type: enum[com.ami.storage.brcm7_raid.Enumerations.Health]
+      flags:
+        - readonly
+      description: >
+        Overall drive health.
+    - name: Manufacturer
+      type: string
+      flags:
+        - readonly
+      description: >
+        Drive manufacturer / vendor identification.
+    - name: NegotiatedSpeedGbs
+      type: double
+      flags:
+        - readonly
+      description: >
+        Negotiated device speed in Gb/s.
+    - name: Present
+      type: boolean
+      flags:
+        - readonly
+      description: >
+        Whether the drive is present in the slot.
+    - name: ReadyToRemove
+      type: boolean
+      flags:
+        - readonly
+      description: >
+        Whether the drive is prepared for removal.
+    - name: CopybackProgress
+      type: byte
+      flags:
+        - readonly
+      description: >
+        Copyback operation progress percentage.
+    - name: IsForeignDevice
+      type: boolean
+      flags:
+        - readonly
+      description: >
+        Whether the drive contains a foreign configuration.

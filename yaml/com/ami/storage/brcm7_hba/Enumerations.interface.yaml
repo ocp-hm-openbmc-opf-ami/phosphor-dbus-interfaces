@@ -1,0 +1,71 @@
+description: >
+    This defines Broadcom SL7 HBA Enumerations
+
+enumerations:
+    - name: PhysicalDriveMediaType
+      values:
+        - name: "HDD"
+        - name: "SSD"
+        - name: "SMR"
+        - name: "Unknown"
+    - name: PhysicalDriveState
+      values:
+        - name: "UnconfiguredGood"
+        - name: "UnconfiguredBad"
+        - name: "HotSpare"
+        - name: "Sanitize"
+        - name: "Offline"
+        - name: "Failed"
+        - name: "Rebuild"
+        - name: "Online"
+        - name: "Copyback"
+        - name: "JBOD"
+        - name: "ShieldUnconfigured"
+        - name: "ShieldHotSpare"
+        - name: "ShieldConfigured"
+        - name: "Unknown"
+    - name: PhysicalDriveInterfaceType
+      values:
+        - name: "Unknown"
+        - name: "SCSI"
+        - name: "SAS"
+        - name: "SATA"
+        - name: "FC"
+        - name: "NVME"
+    - name: PhysicalDrivePowerState
+      values:
+        - name: "Active"
+        - name: "Stop"
+        - name: "Transitioning"
+        - name: "Unknown"
+    - name: Health
+      values:
+        - name: "OK"
+        - name: "Warning"
+        - name: "Critical"
+    - name: TopologyNodeType
+      values:
+        - name: "Null"
+        - name: "Root"
+        - name: "Phy"
+        - name: "Exp"
+        - name: "Dev"
+    - name: AttachedDeviceType
+      values:
+        - name: "NoDevice"
+        - name: "Ioc"
+        - name: "EdgeExpander"
+        - name: "FanoutExpander"
+        - name: "EndDevice"
+        - name: "NVMe"
+        - name: "PCIeSwitch"
+    - name: ProtocolRole
+      values:
+        - name: "SSPInitiator"
+        - name: "STPInitiator"
+        - name: "SMPInitiator"
+        - name: "SataHost"
+        - name: "SSPTarget"
+        - name: "STPTarget"
+        - name: "SMPTarget"
+        - name: "SataDevice"

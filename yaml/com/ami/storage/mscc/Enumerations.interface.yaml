@@ -25,6 +25,12 @@ enumerations:
         - name: "Medium"
         - name: "MediumHigh"
         - name: "High"
+    - name: ExpandPriority
+      values:
+        - name: "Unknown"
+        - name: "Low"
+        - name: "Medium"
+        - name: "High"
     - name: InconsistencyRepairPolicy
       values:
         - name: "Unknown"
@@ -484,6 +490,71 @@ enumerations:
         - name: "LineSize256kb"
           description: >
             Line size with 256kb.
+    - name: LdParityInitType
+      description: >
+        The parity initialization type of the Volume.
+      values:
+        - name: "Unknown"
+          description: >
+            Unknown parity initialization type.
+        - name: "Rapid"
+          description: >
+            Rapid parity initialization. The Volume is not available to the
+            host until parity initialization completes.
+        - name: "Default"
+          description: >
+            Default parity initialization. The Volume is immediately available
+            to the host and parity initialization occurs in the background.
+    - name: LdSurfaceStatus
+      description: >
+        The surface scan analysis status flags of the Volume.
+      values:
+        - name: "ScanCompleted"
+          description: >
+            Surface analysis consistency initialization has completed on the
+            Volume.
+        - name: "CheckFailed"
+          description: >
+            Surface analysis consistency check failed.
+        - name: "NotStarted"
+          description: >
+            Surface analysis has not started on the Volume because it has not
+            been written to yet.
+        - name: "UsesParity"
+          description: >
+            The Volume is using a fault-tolerance mode that has parity
+            sectors.
+        - name: "URELastPass"
+          description: >
+            Uncorrectable media defects (URE: unrecoverable read errors) were
+            encountered on the Volume during the previous surface analysis or
+            rebuild operation. Cleared after any surface analysis pass that is
+            100% successful.
+        - name: "URECurrentPass"
+          description: >
+            Uncorrectable media defects (URE: unrecoverable read errors) were
+            encountered on the Volume during the current surface analysis
+            pass. Cleared every time surface analysis begins a new pass.
+        - name: "RPIInProgress"
+          description: >
+            The Volume is currently undergoing Rapid Parity Initialization
+            (RPI).
+        - name: "Scanning"
+          description: >
+            The Volume is currently being scanned.
+        - name: "ParityInitInProgress"
+          description: >
+            The Volume is currently undergoing parity initialization.
+        - name: "ParityReinitComplete"
+          description: >
+            The Volume parity reinitialization is complete.
+        - name: "StateBeforeReinit"
+          description: >
+            Controller firmware will use the parity initialization surface
+            scan state before parity reinitialization started.
+        - name: "NewVolume"
+          description: >
+            The Volume is a new volume for parity reinitialization.
     - name: BbuType
       values:
         - name: "Unknown"
@@ -520,9 +591,276 @@ enumerations:
         - name: "OK"
         - name: "Warning"
         - name: "Critical"
+    - name: CtrlStatusInfo
+      description: >
+        The status of the controller.
+      values:
+        - name: "Unknown"
+          description: >
+            Unknown status.
+        - name: "OK"
+          description: >
+            OK status.
+        - name: "Failed"
+          description: >
+            Failed status.
+        - name: "BadZMRMode"
+          description: >
+            Unsupported in ZMR mode status.
+        - name: "CacheProblem"
+          description: >
+            Cache problem status.
+        - name: "IncompatibleCacheModule"
+          description: >
+            Incompatible cache module attached status.
+        - name: "DirtyCacheNeedsFirmwareDowngrade"
+          description: >
+            Dirty cache exists and requires a firmware downgrade to flush
+            status.
+    - name: CtrlCacheStatus
+      description: >
+        The status of the cache module of the controller.
+      values:
+        - name: "Unknown"
+          description: >
+            Unknown cache status.
+        - name: "OK"
+          description: >
+            Cache OK status.
+        - name: "NotConfigured"
+          description: >
+            Cache not configured status.
+        - name: "TemporarilyDisabled"
+          description: >
+            Cache temporarily disabled status.
+        - name: "PermanentlyDisabled"
+          description: >
+            Cache permanently disabled status.
+    - name: CtrlCacheState
+      description: >
+        The state of the disabled cache module of the controller. Valid only
+        if the cache status is temporarily or permanently disabled.
+      values:
+        - name: "Unknown"
+          description: >
+            Unknown cache state.
+        - name: "BoardMismatch"
+          description: >
+            Data on the cache does not match the controller.
+        - name: "LowBatteryCharge"
+          description: >
+            Battery charge level too low.
+        - name: "DisabledByCommand"
+          description: >
+            Cache disabled by Flush/Disable Posted-Write Cache command.
+        - name: "NotEnoughResources"
+          description: >
+            Not enough resources.
+        - name: "CacheModuleNotAttached"
+          description: >
+            Cache module not attached.
+        - name: "TransformationInProgress"
+          description: >
+            Transformation in progress.
+        - name: "GreenBackupVersionMismatch"
+          description: >
+            Green backup version running does not match the ROM.
+        - name: "GreenBackupProcessorNotResponding"
+          description: >
+            Green backup processor not responding.
+        - name: "RedundantCacheSizeMismatch"
+          description: >
+            Cache size mismatch between the two controllers in a redundant
+            environment.
+        - name: "RedundantCacheFailure"
+          description: >
+            Cache failure has occurred on the other controller in a redundant
+            environment.
+        - name: "RAID6EnablementMissing"
+          description: >
+            RAID 6 enablement mechanism is broken or missing.
+        - name: "LowCapacitorCharge"
+          description: >
+            Capacitor charge level too low.
+        - name: "FlashMemoryEraseInProgress"
+          description: >
+            Cache module flash memory erase in progress.
+        - name: "RebootRequiredToCompleteRecovery"
+          description: >
+            Backup failure has been cleared and controller needs to be
+            rebooted to complete recovery.
+        - name: "CannotReadData"
+          description: >
+            Error reading from cache module.
+        - name: "CannotWriteData"
+          description: >
+            Error writing to cache module.
+        - name: "SetConfigurationIssued"
+          description: >
+            Set Configuration was issued. Issue a Set Cache Configuration
+            command to re-enable cache.
+        - name: "ECCErrors"
+          description: >
+            Large number of ECC errors detected.
+        - name: "ECCErrorsDuringPOST"
+          description: >
+            Large number of ECC errors detected while testing the cache
+            during POST.
+        - name: "BatteryHotRemoved"
+          description: >
+            Battery was hot removed.
+        - name: "NotEnoughBatteries"
+          description: >
+            Not enough batteries attached to the controller to ensure
+            write-cache will be held without power for the required time
+            period.
+        - name: "CacheModuleNotSupported"
+          description: >
+            Cache module not supported by firmware.
+        - name: "WrongBackupPowerSource"
+          description: >
+            Wrong backup power source attached.
+        - name: "BackupPowerSourceNotAttached"
+          description: >
+            Backup power source not attached.
+        - name: "FlashBackupFailed"
+          description: >
+            Backup to flash memory failed.
+        - name: "FlashRestoreFailed"
+          description: >
+            Restore from flash memory failed.
+        - name: "FlashHardwareFailure"
+          description: >
+            Flash memory/power source hardware failure.
+        - name: "PowerSourceFailedToCharge"
+          description: >
+            Power source failed to charge.
+        - name: "IncompatibleFlashModule"
+          description: >
+            Incompatible flash module is being used.
+        - name: "ChargerCircuitFailed"
+          description: >
+            Charger circuit on the flash module has failed.
+        - name: "CableError"
+          description: >
+            Cable error.
+    - name: CtrlCacheFlag
+      description: >
+        The cache state flags of the controller. Valid for any cache status.
+      values:
+        - name: "Unknown"
+          description: >
+            Unknown cache flag.
+        - name: "ValidDataFoundInCache"
+          description: >
+            Valid data was found in the cache.
+        - name: "LowBatteryAtBoot"
+          description: >
+            Low battery at boot.
+        - name: "FlashMemoryDetached"
+          description: >
+            Cache module flash memory is not installed.
+        - name: "ModuleRunningAtFailsafeSpeed"
+          description: >
+            The cache module is degraded and running at failsafe speeds.
+        - name: "OtherState"
+          description: >
+            Other cache state.
+        - name: "DirtySoftwareRAIDCache"
+          description: >
+            Dirty software RAID cache.
+        - name: "DataLossOther"
+          description: >
+            Data loss due to some reason other than low battery.
+    - name: CtrlConfigStatus
+      description: >
+        The configuration status of the controller.
+      values:
+        - name: "Unknown"
+          description: >
+            Unknown configuration status.
+        - name: "OK"
+          description: >
+            OK configuration status.
+        - name: "VersionMismatch"
+          description: >
+            Version mismatch configuration status.
+        - name: "BadEncryptionOverride"
+          description: >
+            Bad encryption configuration status.
+        - name: "BadLUCacheOverride"
+          description: >
+            Bad LU cache configuration status.
+        - name: "AbnormalVolumeState"
+          description: >
+            A volume on the controller is in abnormal state.
+        - name: "AbnormalVolumeStateSEDLockedWithDirtyCache"
+          description: >
+            A volume on the controller is in a SED related abnormal state.
+        - name: "AbnormalVolumeStateDirtyCacheLinesNotFlushed"
+          description: >
+            Failed to flush dirty cache on power up. User should check all
+            connections and power cycle the system.
+    - name: DriveWriteCacheDriveType
+      description: >
+        The physical drive type/interface that a controller drive write cache
+        policy applies to.
+      values:
+        - name: "SASHDD"
+          description: >
+            Any SAS HDD drives.
+        - name: "SASSSD"
+          description: >
+            Any SAS SSD drives.
+        - name: "SATAHDD"
+          description: >
+            Any SATA HDD drives.
+        - name: "SATASSD"
+          description: >
+            Any SATA SSD drives.
+        - name: "NVMeHDD"
+          description: >
+            Any NVMe HDD drives.
+        - name: "NVMeSSD"
+          description: >
+            Any NVMe SSD drives.
+    - name: DriveWriteCacheUsageType
+      description: >
+        The drive usage that a controller drive write cache policy applies to.
+      values:
+        - name: "Configured"
+          description: >
+            Configured drive. Allowed only if the controller supports RAID or
+            Mixed mode.
+        - name: "Unconfigured"
+          description: >
+            Unassigned drive attached to a port in Mixed mode.
+        - name: "HBA"
+          description: >
+            Drive attached to a port in HBA mode.
+    - name: DriveWriteCachePolicy
+      description: >
+        The controller's drive write cache policy for a given drive type/usage.
+      values:
+        - name: "Default"
+          description: >
+            Default (or no) policy; the controller firmware manages the drive
+            write cache.
+        - name: "Enabled"
+          description: >
+            The controller enables the drive write cache.
+        - name: "Disabled"
+          description: >
+            The controller disables the drive write cache.
+        - name: "Unchanged"
+          description: >
+            The controller leaves the drive write cache unchanged.
+        - name: "Invalid"
+          description: >
+            The drive write cache setting is invalid/unsupported.
     - name: AttachedDeviceType
       description: >
-        Type of device attached to PHY (MSCC only supports SAS/SATA).
+        Type of device attached to a PHY or PCIe slot.
       values:
         - name: NoDevice
           description: >
@@ -533,6 +871,9 @@ enumerations:
         - name: Unknown
           description: >
             Unknown device type.
+        - name: Nvme
+          description: >
+            NVMe device attached through a controller managed PCIe slot.
     - name: ErrorCode
       values:
         - name: "Success"
@@ -544,4 +885,24 @@ enumerations:
         - name: "Unavailable"
         - name: "UnsupportedRequest"
         - name: "DeviceOrResourceBusy"
-
+    - name: NvmeSlotState
+      description: >
+        Controller PCIe slot management state of an NVMe device.
+        Only drives in a Managed slot are exposed as physical drives and
+        can be used to build a RAID volume.
+      values:
+        - name: "Unknown"
+          description: >
+            State could not be determined.
+        - name: "Unmanaged"
+          description: >
+            Device is visible on PCIe but not owned by the controller.
+        - name: "Managed"
+          description: >
+            Slot is owned by the controller and a drive is present.
+        - name: "ManagedEmpty"
+          description: >
+            Slot is owned by the controller but no drive is present.
+        - name: "PendingAdd"
+          description: >
+            Slot will be owned by the controller after the next host reboot.

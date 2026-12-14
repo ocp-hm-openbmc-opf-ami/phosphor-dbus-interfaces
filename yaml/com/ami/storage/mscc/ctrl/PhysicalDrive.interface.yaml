@@ -158,4 +158,31 @@ properties:
         - readonly
       description: >
         Physical drive health
+    - name: PowerOnHours
+      type: uint16
+      flags:
+        - readonly
+      description: >
+        The power on hours of this physical drive. Only valid for SSD drives, 0
+        if the wear gauge is not supported.
+    - name: Utilization
+      type: uint16
+      flags:
+        - readonly
+      description: >
+        The SSD utilization (wear) of this physical drive, as a percentage.
+        Only valid for SSD drives, 0xFFFF if the wear gauge is not supported.
+    - name: WWID
+      type: string
+      flags:
+        - readonly
+      description: >
+        The world wide identifier (WWID) of this physical drive.
+    - name: ConnectorIndex
+      type: uint16
+      flags:
+        - readonly
+      description: >
+        The connector index of this physical drive's active path, 0xFFFF if
+        the drive has no active path to a connector.
 

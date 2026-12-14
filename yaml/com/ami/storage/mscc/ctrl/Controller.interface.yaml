@@ -37,7 +37,12 @@ properties:
       flags:
         - readonly
       description: >
-        The temperature sensor info of this RAID controller.
+        The temperature of this RAID controller, in degrees Celsius. The value
+        is the reading of temperature sensor index 0, matching the MSCC library
+        convention (the deprecated SA_GetControllerTemperatureSensorInfo() also
+        reads index 0). The reading is obtained through the
+        SA_GetControllerTemperatureSensorsInfo() batch API, which replaces the
+        deprecated SA_GetControllerTemperatureSensorInfo().
     - name: WWN
       type: string
       flags:
@@ -98,6 +103,13 @@ properties:
         - readonly
       description: >
         The vendor ID of this RAID controller.
+    - name: FamilyID
+      type: string
+      flags:
+        - readonly
+      description: >
+        The controller family ID (controller model name prefix) of this
+        RAID controller.
     - name: SupportedRAIDTypes
       type: array[enum[com.ami.storage.mscc.Enumerations.RaidType]]
       flags:
@@ -116,6 +128,40 @@ properties:
         - readonly
       description: >
         Controller health
+    - name: Status
+      type: enum[com.ami.storage.mscc.Enumerations.CtrlStatusInfo]
+      flags:
+        - readonly
+      description: >
+        The status of this RAID controller.
+    - name: CacheModuleStatus
+      type: enum[com.ami.storage.mscc.Enumerations.CtrlCacheStatus]
+      flags:
+        - readonly
+      description: >
+        The status of the cache module of this RAID controller. Valid only
+        if the controller status is not failed.
+    - name: CacheModuleState
+      type: enum[com.ami.storage.mscc.Enumerations.CtrlCacheState]
+      flags:
+        - readonly
+      description: >
+        The state of the disabled cache module of this RAID controller.
+        Valid only if the cache module status is temporarily or permanently
+        disabled.
+    - name: CacheModuleFlags
+      type: array[enum[com.ami.storage.mscc.Enumerations.CtrlCacheFlag]]
+      flags:
+        - readonly
+      description: >
+        The cache state flag list of this RAID controller. Valid for any
+        cache module status.
+    - name: ConfigurationStatus
+      type: array[enum[com.ami.storage.mscc.Enumerations.CtrlConfigStatus]]
+      flags:
+        - readonly
+      description: >
+        The configuration status list of this RAID controller.
     - name: RebuildPriority
       type: enum[com.ami.storage.mscc.Enumerations.RebuildPriority]
       flags:
@@ -136,4 +182,168 @@ properties:
       type: byte
       flags:
         - readonly
+    - name: Slot
+      type: string
+      flags:
+        - readonly
+      description: >
+        The physical slot number where this RAID controller is installed,
+        as reported by the controller. "UNKNOWN" if not available.
+    - name: ExternalConnectorCount
+      type: uint16
+      flags:
+        - readonly
+      description: >
+        The number of external connectors/ports on this RAID controller.
+    - name: InternalConnectorCount
+      type: uint16
+      flags:
+        - readonly
+      description: >
+        The number of internal connectors/ports on this RAID controller.
+    - name: DriveWriteCachePolicy
+      type: dict[enum[com.ami.storage.mscc.Enumerations.DriveWriteCacheDriveType],dict[enum[com.ami.storage.mscc.Enumerations.DriveWriteCacheUsageType],enum[com.ami.storage.mscc.Enumerations.DriveWriteCachePolicy]]]
+      flags:
+        - readonly
+      description: >
+        The controller's physical drive write cache policy per drive type and
+        usage type, as map{driveType,map{usageType,policy}}. Only drive
+        type/usage type combinations with a valid policy are listed; the map
+        is empty if the controller does not support drive write cache.
+    - name: ExpandPriority
+      type: enum[com.ami.storage.mscc.Enumerations.ExpandPriority]
+      flags:
+        - readonly
+      description: >
+        The controller's background expand/transformation priority.
+        "Unknown" if not available for the current configuration.
+    - name: HealthRollup
+      type: enum[com.ami.storage.mscc.Enumerations.Health]
+      flags:
+        - readonly
+      description: >
+        Controller health rollup, i.e. the controller health including its
+        dependent resources. Reflects the most severe status among the
+        controller and its dependent resources.
+    - name: BoardWWID
+      type: string
+      flags:
+        - readonly
+      description: >
+        The WWID of this RAID controller board, from the controller
+        manufacturing data, as an upper-case hexadecimal string in big
+        endian order. Empty if the manufacturing data is not available.
+    - name: BoardSerialNumber
+      type: string
+      flags:
+        - readonly
+      description: >
+        The serial number of this RAID controller board, from the
+        controller manufacturing data. Empty if the manufacturing data
+        is not available.
+    - name: SparePartNumber
+      type: string
+      flags:
+        - readonly
+      description: >
+        The optional spare part number of this RAID controller board,
+        from the controller manufacturing data. Empty if not set or if
+        the manufacturing data is not available.
+    - name: WellnessLog
+      type: array[byte]
+      flags:
+        - readonly
+      description: >
+        The optional board specific wellness log bytes of this RAID
+        controller board, from the controller manufacturing data. All
+        zero if not set or if the manufacturing data is not available.
+    - name: BoardRevision
+      type: byte
+      flags:
+        - readonly
+      description: >
+        The board revision of this RAID controller board, from the
+        controller manufacturing data. Zero if the manufacturing data
+        is not available.
+    - name: PartNumber
+      type: string
+      flags:
+        - readonly
+      description: >
+        The optional part number of this RAID controller board, from the
+        controller manufacturing data. Empty if not set or if the
+        manufacturing data is not available.
+    - name: ConnectorInfo
+      type: array[dict[string, variant[boolean, byte, string, array[uint16], enum[com.ami.storage.mscc.Enumerations.ModeType], enum[com.ami.storage.mscc.Enumerations.PdLinkRate]]]]
+      flags:
+        - readonly
+      description: >
+        Per connector/port information of this RAID controller, one
+        dictionary per connector. Keys and values: "ConnectorNumber"
+        (byte), "ConnectorName" (string), "IsExternalConnector" (boolean),
+        "IsBootConnector" (boolean), "PhyMap" (array[uint16], the
+        controller phy IDs linked to the connector), "SASAddress" (string,
+        upper-case hexadecimal in big endian order, empty if the connector
+        has none), "CurrentConnectorMode" and "PendingConnectorMode"
+        (ModeType enumeration), "ConnectorSupportsRAIDMode",
+        "ConnectorSupportsHBAMode" and "ConnectorSupportsMixedMode"
+        (boolean), "ConnectorMaxAllowedPhyRate" (PdLinkRate enumeration,
+        one of the SAS rates, Unknown if not reported), "ActivePhyMap"
+        (array[uint16], the controller phy IDs of this connector that are
+        linked to a physical device; only meaningful when
+        "IsActivePhyMapValid" is true) and "IsActivePhyMapValid"
+        (boolean). The list is empty if the controller reports no
+        connectors.
+    - name: SupportedPDCountsForRAIDTypes
+      type: dict[enum[com.ami.storage.mscc.Enumerations.RaidType], dict[string, byte]]
+      flags:
+        - readonly
+      description: >
+        The minimum and maximum number of physical drives a logical drive
+        of a given RAID level can be created with, one entry per RAID
+        level supported by this controller. The value of each entry is a
+        dictionary with the keys "MinPDCount" (the minimum physical drive
+        count) and "MaxPDCount" (the maximum physical drive count).
 
+    - name: NvmeManagementSupported
+      type: uint32
+      flags:
+        - readonly
+      description: >
+        Bitmap of controller managed PCIe slot capabilities.
+        bit0 Get, bit1 Manage, bit2 UnmanagedDeviceInfo, bit3 ChangeLabel.
+        Zero means this controller does not use NVMe slot management.
+    - name: NvmeRaidSupported
+      type: boolean
+      flags:
+        - readonly
+      description: >
+        True when the controller can build RAID volumes from NVMe drives.
+    - name: MaxManagedNvmeSlots
+      type: uint16
+      flags:
+        - readonly
+      description: >
+        Max number of PCIe slots the controller can manage.
+    - name: NvmeConfigUpdatesRemaining
+      type: byte
+      flags:
+        - readonly
+      description: >
+        Remaining PCIe slot configuration updates for this boot cycle.
+        Zero means a host reboot is required before any further change.
+        0xFF means the controller does not report this value.
+    - name: HostDriverStatus
+      type: byte
+      flags:
+        - readonly
+      description: >
+        Host driver status. 0 NotSupported, 1 Loaded, 2 NotLoaded,
+        3 NotResponding, 4 Unknown.
+    - name: PciLocation
+      type: string
+      flags:
+        - readonly
+      description: >
+        PCI location of the controller, Domain:Device:Bus.Function.
+        "UNKNOWN" when the controller does not report a location.

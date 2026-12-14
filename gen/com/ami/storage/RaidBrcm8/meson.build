@@ -4,9 +4,7 @@ sdbusplus_current_path = 'com/ami/storage/RaidBrcm8'
 
 generated_sources += custom_target(
     'com/ami/storage/RaidBrcm8__cpp'.underscorify(),
-    input: [
-        '../../../../../yaml/com/ami/storage/RaidBrcm8.interface.yaml',
-    ],
+    input: ['../../../../../yaml/com/ami/storage/RaidBrcm8.interface.yaml'],
     output: [
         'common.hpp',
         'server.hpp',

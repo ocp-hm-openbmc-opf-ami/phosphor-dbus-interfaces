@@ -1,0 +1,77 @@
+description: >
+    A single topology node entry. Fields not applicable to a given node type
+    are reported with default/zero values.
+
+properties:
+    - name: Index
+      type: uint16
+      flags:
+          - readonly
+      description: >
+          Position of the node in the topology list.
+    - name: NodeType
+      type: enum[com.ami.storage.brcm7_hba.Enumerations.TopologyNodeType]
+      flags:
+          - readonly
+      description: >
+          Topology node category.
+    - name: DevType
+      type: enum[com.ami.storage.brcm7_hba.Enumerations.AttachedDeviceType]
+      flags:
+          - readonly
+      description: >
+          Device type for Root/Exp/Dev nodes; AttachedDevType is used for Phy.
+    - name: PhyCount
+      type: byte
+      flags:
+          - readonly
+      description: >
+          PHY count for Root/Exp nodes.
+    - name: PhyId
+      type: byte
+      flags:
+          - readonly
+      description: >
+          PHY identifier for Phy nodes.
+    - name: Enabled
+      type: boolean
+      flags:
+          - readonly
+      description: >
+          Whether the PHY is enabled (Phy nodes only).
+    - name: AttachedPhyId
+      type: byte
+      flags:
+          - readonly
+      description: >
+          Identifier of the PHY attached to this PHY (Phy nodes only).
+    - name: AttachedDevType
+      type: enum[com.ami.storage.brcm7_hba.Enumerations.AttachedDeviceType]
+      flags:
+          - readonly
+      description: >
+          Type of device attached to this PHY (Phy nodes only).
+    - name: DevId
+      type: uint16
+      flags:
+          - readonly
+      description: >
+          Device identifier (Dev nodes only).
+    - name: PortId
+      type: byte
+      flags:
+          - readonly
+      description: >
+          Port identifier (Dev nodes only).
+    - name: Role
+      type: array[enum[com.ami.storage.brcm7_hba.Enumerations.ProtocolRole]]
+      flags:
+          - readonly
+      description: >
+          SAS role bits (Exp/Dev nodes).
+    - name: SasAddress
+      type: string
+      flags:
+          - readonly
+      description: >
+          SAS address as a hexadecimal string (Exp/Dev nodes).

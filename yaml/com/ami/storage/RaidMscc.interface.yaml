@@ -31,3 +31,8 @@ signals:
           type: string
           description: >
             The details about the error.
+        - name: AdditionalData
+          type: dict[string,variant[string,uint64,int64,double,boolean]]
+          description: >
+            Extra data returned along with the completion status. Empty for
+            methods that have no additional data to report.

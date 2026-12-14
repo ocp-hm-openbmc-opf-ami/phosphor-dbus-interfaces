@@ -4,9 +4,7 @@ sdbusplus_current_path = 'com/ami/storage/RaidMscc'
 
 generated_sources += custom_target(
     'com/ami/storage/RaidMscc__cpp'.underscorify(),
-    input: [
-        '../../../../../yaml/com/ami/storage/RaidMscc.interface.yaml',
-    ],
+    input: ['../../../../../yaml/com/ami/storage/RaidMscc.interface.yaml'],
     output: [
         'common.hpp',
         'server.hpp',
